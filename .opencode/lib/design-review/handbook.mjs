@@ -41,7 +41,7 @@ import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 import { CdpClient, fetchDebuggerUrl } from './cdp.mjs';
-import { assessFontReadiness, clearStaleCapture } from './capture-helpers.mjs';
+import { assessFontProbe, clearStaleCapture } from './capture-helpers.mjs';
 import {
   FONT_CDN_PATTERNS,
   HELP,
@@ -190,6 +190,7 @@ export async function run(argv) {
         { source: sheetAssignmentScript() },
         sessionId,
       );
+
 
       // The viewport is the *text block*, not the page box, so the screen layout
       // the assignment measures is the print layout the PDF is made from.
@@ -713,19 +714,14 @@ async function readLayout(client, sessionId, url) {
 /**
  * The shared font gate, asked the question the capture command asks.
  *
- * The decision is `assessFontReadiness`, which is the capture command's, and the
+ * The decision is `assessFontProbe`, which is the capture command's, and the
  * probe is `fontProbeScript`, which is too. Only the message afterwards is this
  * command's, because the thing that would have been written is a PDF.
  */
 async function fontGate(client, sessionId, options) {
   const probe = await evaluate(client, sessionId, fontProbeScript(options.font));
 
-  return assessFontReadiness({
-    family: options.font,
-    faces: probe.faces,
-    check: probe.check,
-    probe: probe.probe,
-  });
+  return assessFontProbe({ family: options.font, probe });
 }
 
 const invokedDirectly = process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.url);

@@ -39,7 +39,7 @@ import { CdpClient, fetchDebuggerUrl } from './cdp.mjs';
 import { BROWSER_OVERRIDE_ENV } from './browser-paths.mjs';
 import {
   MIN_CAPTURE_BYTES,
-  assessFontReadiness,
+  assessFontProbe,
   clearStaleCapture,
   formatFontGateFailure,
   parseCaptureSet,
@@ -153,12 +153,7 @@ export function parseArgs(argv) {
  * ---------------------------------------------------------------------- */
 
 function fontGate(options, probe) {
-  return assessFontReadiness({
-    family: options.font,
-    faces: probe.faces,
-    check: probe.check,
-    probe: probe.probe,
-  });
+  return assessFontProbe({ family: options.font, probe });
 }
 
 /**
@@ -198,6 +193,7 @@ async function captureOne(client, capture, { options, outDir }) {
     },
     sessionId,
   );
+
 
   try {
     // The width is set twice on purpose: the device metrics decide the layout,

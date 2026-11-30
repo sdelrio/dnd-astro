@@ -395,16 +395,91 @@ export function fontProbeScript(family) {
   return `(() => {
   const family = ${JSON.stringify(family)};
 
-  const measure = (fontFamily) => {
+  const measure = (fontFamily, text = 'Handgloves 0123456789 The quick brown fox', style = '') => {
     const probe = document.createElement('span');
-    probe.textContent = 'Handgloves 0123456789 The quick brown fox';
+    probe.textContent = text;
     probe.style.cssText =
       'position:absolute;left:-9999px;top:0;white-space:nowrap;font-size:48px;' +
-      'font-family:' + fontFamily + ';';
+      'font-family:' + fontFamily + ';' + style;
     document.body.appendChild(probe);
     const width = probe.getBoundingClientRect().width;
     probe.remove();
     return width;
+  };
+
+  /**
+   * What the page itself is rendered in.
+   *
+   * measure() above asks a fresh span what the face looks like. That answers a
+   * different question from the one this returns: under font-display: optional
+   * a document that laid out before its face arrived keeps the fallback for the
+   * whole view, so the fresh span renders in the face while the page around it
+   * does not. The only way to see that is to measure text the page has already
+   * laid out.
+   *
+   * A word of a real heading is measured through a Range and compared against
+   * the same word in the face and in the declared fallback stack. The word has
+   * to be long enough not to wrap, so its range width is its own advance rather
+   * than the line box, and it is chosen as the word where the face and the
+   * fallback disagree most: the first heading on the homepage begins with the
+   * numeral "I", which is a single glyph and may measure the same in both.
+   */
+  const renderedWith = (family) => {
+    const wanted = family.replace(/["']/g, '').trim().toLowerCase();
+    const firstFamily = (value) =>
+      String(value).split(',')[0].replace(/["']/g, '').trim().toLowerCase();
+
+    for (const element of document.querySelectorAll('h1, h2, h3')) {
+      const computed = getComputedStyle(element);
+      if (firstFamily(computed.fontFamily) !== wanted) continue;
+
+      const stack = computed.fontFamily.split(',').map((entry) => entry.trim());
+      const fallbackStack = stack.slice(1).join(', ') || 'serif';
+      const style =
+        'font-size:' + computed.fontSize + ';font-weight:' + computed.fontWeight +
+        ';font-style:' + computed.fontStyle + ';letter-spacing:' + computed.letterSpacing +
+        ';word-spacing:' + computed.wordSpacing + ';text-transform:' + computed.textTransform + ';';
+
+      const nodes = [...element.childNodes].flatMap(function walk(n) {
+        return n.nodeType === 3 ? [n] : [...n.childNodes].flatMap(walk);
+      });
+
+      let best = null;
+      let bestSpread = 0;
+      let budget = 8;
+
+      words: for (const node of nodes) {
+        for (const match of String(node.nodeValue).matchAll(/[^\\s]+/g)) {
+          if (budget <= 0) break words;
+          const word = match[0].slice(0, 16);
+          if (word.length < 3) continue;
+          budget -= 1;
+
+          const range = document.createRange();
+          range.setStart(node, match.index);
+          range.setEnd(node, match.index + word.length);
+          const real = range.getBoundingClientRect().width;
+          if (!(real > 0)) continue;
+
+          const candidate = measure(family, word, style);
+          const fallback = measure(fallbackStack, word, style);
+          // A face that is not registered at all makes both spans the same
+          // question. Say nothing rather than guess; the width probe above is
+          // what catches that state.
+          const spread = Math.abs(candidate - fallback);
+          if (spread < 0.5) continue;
+
+          if (!best || spread > bestSpread) {
+            best = { element: element.tagName.toLowerCase(), word, real, candidate, fallback };
+            bestSpread = spread;
+          }
+        }
+      }
+
+      if (best) return best;
+    }
+
+    return null;
   };
 
   return (async () => {
@@ -432,6 +507,7 @@ export function fontProbeScript(family) {
       faces,
       check: document.fonts ? document.fonts.check('1em ' + family) : false,
       probe: { candidateWidth: measure(family), fallbackWidth: measure('__no_such_face__') },
+      rendered: renderedWith(family),
     };
   })();
 })()`;

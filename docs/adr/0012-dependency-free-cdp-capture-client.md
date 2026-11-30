@@ -202,6 +202,7 @@ second server lifecycle is introduced next to the documented one.
   viewport-verification item that makes exact widths worth owning
 - `.impeccable-skill/skill/reference/new-work.md` step 6: the capture contract
   this command implements
-- `src/styles/tailwind.css`: `--sl-font-heading`, the `swap` display policy, and
+- `src/styles/tailwind.css`: `--sl-font-heading`, the display policy (now
+  `optional`, [ADR-0026](0026-optional-font-display-and-asset-caching.md)), and
   the self-hosted fallback
 - `SPEC.md` Section 3: Rule of Least Client-Side JavaScript

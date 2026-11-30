@@ -18,14 +18,15 @@ const repoRoot = new URL('../../', import.meta.url);
 const css = readFileSync(new URL('./tailwind.css', import.meta.url), 'utf8');
 const astroConfig = readFileSync(fileURLToPath(new URL('../../astro.config.mjs', import.meta.url)), 'utf8');
 
-/** Every `@font-face` block's family, src, weight and style declarations. */
-function fontFaces(): { family: string; src: string; weight: string; style: string }[] {
+/** Every `@font-face` block's family, src, weight, style and display declarations. */
+function fontFaces(): { family: string; src: string; weight: string; style: string; display: string }[] {
   const stripped = css.replace(/\/\*[\s\S]*?\*\//g, '');
   return [...stripped.matchAll(/@font-face\s*\{([^}]*)\}/g)].map(([, body]) => ({
     family: body.match(/font-family:\s*'([^']+)'/)?.[1] ?? '',
     src: body.match(/url\(([^)]+)\)/)?.[1].trim().replace(/^['"]|['"]$/g, '') ?? '',
     weight: body.match(/font-weight:\s*([^;]+);/)?.[1].trim() ?? '',
     style: body.match(/font-style:\s*([^;]+);/)?.[1].trim() ?? '',
+    display: body.match(/font-display:\s*([^;]+);/)?.[1].trim() ?? '',
   }));
 }
 
@@ -84,17 +85,96 @@ describe('vendored display face', () => {
     expect(css).toContain("--sl-font-heading: 'Cinzel', 'Bookinsanity', Georgia, serif;");
   });
 
-  it('preloads the display face, which is now the render-blocking request', () => {
-    expect(astroConfig).toMatch(/rel:\s*'preload'/);
+  it('refuses the late swap: every face is font-display: optional', () => {
+    // `swap` is what produced the flicker: Starlight is a multi-page site, so
+    // every sidebar click is a new document that starts with no face loaded,
+    // and `swap` repaints the page in the real face as soon as it lands. With
+    // `optional` a cold view may keep the fallback and a warm one renders in
+    // the face from the first layout, but the page never re-renders under the
+    // reader. ADR-0026. An accidental `swap` here is a silent regression, so it
+    // is asserted rather than left to the comment above the declarations.
+    expect(faces.length).toBeGreaterThan(0);
+    expect(faces.filter((face) => face.display !== 'optional')).toEqual([]);
   });
 
-  it('preloads the exact URL a @font-face asks for', () => {
+  it('preloads the faces a first paint needs, and only declared URLs', () => {
     // A preload whose href is not byte-identical to the `src` the stylesheet
     // requests is discarded by the browser, which then fetches the face a
     // second time. Nothing errors and the page looks correct, so nothing else
     // would notice.
-    const preloaded = astroConfig.match(/rel:\s*'preload'[\s\S]*?href:\s*'([^']+)'/)?.[1];
-    expect(preloaded).toBe(cinzel[0]?.src);
+    const preloaded = [...astroConfig.matchAll(/rel:\s*'preload'[\s\S]*?href:\s*'([^']+)'/g)].map(
+      ([, href]) => href,
+    );
+    const declared = new Set(faces.map((face) => face.src));
+
+    expect(preloaded).toEqual([
+      '/fonts/Cinzel.woff2',
+      '/fonts/Bookinsanity.woff2',
+      '/fonts/Bookinsanity Bold.woff2',
+    ]);
+    for (const href of preloaded) {
+      expect({ href, declared: declared.has(href) }).toEqual({ href, declared: true });
+    }
+  });
+
+  it('preloads every face as a font, with the attribute that makes the browser reuse it', () => {
+    // Read each attrs object up to its closing brace rather than pinning the
+    // indentation: a reformat must not be able to stop this test seeing a
+    // preload, and a regression must not be able to hide behind it.
+    const blocks = astroConfig
+      .split("rel: 'preload'")
+      .slice(1)
+      .map((rest) => rest.slice(0, rest.indexOf('}')));
+    expect(blocks).toHaveLength(3);
+    for (const block of blocks) {
+      expect(block).toMatch(/as:\s*'font'/);
+      expect(block).toMatch(/type:\s*'font\/woff2'/);
+      // A font request is always a CORS request, so a preload without it can
+      // never match and is fetched twice instead.
+      expect(block).toMatch(/crossorigin:\s*'anonymous'/);
+    }
+  });
+});
+
+describe('print document', () => {
+  const printDocument = readFileSync(
+    new URL('../layouts/PrintDocument.astro', import.meta.url),
+    'utf8',
+  );
+
+  it('preloads every face it prints in, because optional will not swap one in later', () => {
+    // The print route is not a Starlight page, so it does not inherit the site's
+    // head. It is also laid out in one pass to find the sheet boundaries, so a
+    // bold or italic face needed only deep in a chapter is part of its first
+    // layout. With only the display face preloaded, the book came out one sheet
+    // longer than the same book rendered with `swap`: the fallback was in the
+    // pagination. Preloading the whole set made the two identical.
+    const preloaded = [...printDocument.matchAll(/'([^']+\.woff2)'/g)].map(([, file]) => file);
+    const declared = faces.map((face) => face.src.replace(/^\/fonts\//, ''));
+
+    expect(preloaded.sort()).toEqual(declared.sort());
+  });
+});
+
+describe('asset cache headers', () => {
+  const headers = readFileSync(new URL('../../public/_headers', import.meta.url), 'utf8');
+
+  it('keeps the content-hashed build output without a revalidation round trip', () => {
+    // Workers static assets defaults to `max-age=0, must-revalidate` on every
+    // file. That is right for a hand-written asset and wrong for a hashed one:
+    // the browser spends a round trip asking a question whose answer is in the
+    // filename, before it can paint.
+    expect(headers).toMatch(/\n\/_astro\/\*\n {2}Cache-Control: [^\n]*immutable/);
+  });
+
+  it('gives the font faces a browser lifetime, because a new document starts without one', () => {
+    // With max-age=0 the first paint of a new document cannot use a cached
+    // face until the check completes, so the page renders in the fallback.
+    // `stale-while-revalidate` is the part that makes a replaced file land
+    // without blocking a paint.
+    expect(headers).toMatch(
+      /\n\/fonts\/\*\n {2}Cache-Control: [^\n]*max-age=86400[^\n]*stale-while-revalidate=/,
+    );
   });
 });
 

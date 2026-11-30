@@ -43,15 +43,44 @@ export default defineConfig({
       description: 'D&D rules, Fantasy Grounds xml visualizer.',
       customCss: ['./src/styles/tailwind.css'],
       // ADR-0019: the display face is served from this repository, so the
-      // head has no third-party font dependency left to warm up. The preload
-      // replaces what the two preconnects used to do, and goes on the face
-      // itself because the face is now the render-blocking request.
+      // head has no third-party font dependency left to warm up. The preloads
+      // replace what the two preconnects used to do, and go on the faces
+      // themselves because a face is only discovered once the render-blocking
+      // stylesheet is parsed.
+      //
+      // The two body faces are here for the same reason, not as an extra.
+      // Starlight is a multi-page site, so a sidebar click is a new document
+      // with no font loaded, and the sidebar is `--sl-font` text: regular at
+      // 400 and bold at 600 (the active entry and the group labels). Preloading
+      // only the display face left the menu as the one thing that always
+      // painted in Georgia first. The faces use `font-display: optional`
+      // (ADR-0026), which is what turns "arrives early" into "never flips".
       head: [
         {
           tag: 'link',
           attrs: {
             rel: 'preload',
             href: '/fonts/Cinzel.woff2',
+            as: 'font',
+            type: 'font/woff2',
+            crossorigin: 'anonymous',
+          },
+        },
+        {
+          tag: 'link',
+          attrs: {
+            rel: 'preload',
+            href: '/fonts/Bookinsanity.woff2',
+            as: 'font',
+            type: 'font/woff2',
+            crossorigin: 'anonymous',
+          },
+        },
+        {
+          tag: 'link',
+          attrs: {
+            rel: 'preload',
+            href: '/fonts/Bookinsanity Bold.woff2',
             as: 'font',
             type: 'font/woff2',
             crossorigin: 'anonymous',

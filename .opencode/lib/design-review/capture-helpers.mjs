@@ -290,12 +290,18 @@ function formatTier(paths) {
  *   - `probe`  - the family measurably changes rendering. Catches everything
  *     else, including the case the ticket is really about: a page that quietly
  *     fell back to a self-hosted face while the browser reports no error at all.
+ *   - `rendered` - text the page has already laid out measures as the face and
+ *     not as its fallback. Catches the one state the other three cannot see:
+ *     under `font-display: optional` a document that laid out before the face
+ *     arrived keeps its fallback for the whole view, so a freshly created probe
+ *     span renders in the face while the page around it does not.
  *
- * All three must pass. `detail` names which one failed, because "the font is not
- * loaded" is a much weaker statement than "Cinzel renders at the same width as
- * the fallback, so the fallback is what is on screen".
+ * All of them must pass. `detail` names which one failed, because "the font is
+ * not loaded" is a much weaker statement than "Cinzel renders at the same width
+ * as the fallback, so the fallback is what is on screen". `rendered` is
+ * optional: a page with no text in the family is not asked the question.
  */
-export function assessFontReadiness({ family, faces = [], check, probe }) {
+export function assessFontReadiness({ family, faces = [], check, probe, rendered = null }) {
   const normalised = family.replace(/["']/g, '').trim().toLowerCase();
   const mine = faces.filter((face) => String(face.family).replace(/["']/g, '').trim().toLowerCase() === normalised);
 
@@ -311,7 +317,7 @@ export function assessFontReadiness({ family, faces = [], check, probe }) {
   if (loaded.length === 0) {
     return {
       ok: false,
-      detail: `the ${family} FontFace is ${mine.map((f) => f.status).join(', ')}, not loaded (font-display: swap pause)`,
+      detail: `the ${family} FontFace is ${mine.map((f) => f.status).join(', ')}, not loaded`,
     };
   }
 
@@ -320,6 +326,29 @@ export function assessFontReadiness({ family, faces = [], check, probe }) {
       ok: false,
       detail: `document.fonts.check("1em ${family}") was false`,
     };
+  }
+
+  // ADR-0026 made every face `font-display: optional`, which means a document
+  // that laid out before the face was ready keeps its fallback for that whole
+  // view and never swaps. The probe spans ask the face directly and explicitly,
+  // so on their own they answer "loaded" about a page that is not rendered in
+  // it. A capture of that page, or a PDF paginated from it, is the silent
+  // fallback this gate exists to refuse. `rendered` measures text the page has
+  // already laid out, which is the only place that state is visible.
+  if (rendered && Number.isFinite(rendered.real)) {
+    const toFace = Math.abs(rendered.real - rendered.candidate);
+    const toFallback = Math.abs(rendered.real - rendered.fallback);
+
+    if (Number.isFinite(toFace) && Number.isFinite(toFallback) && toFallback < toFace) {
+      const round = (value) => Math.round(value * 100) / 100;
+      return {
+        ok: false,
+        detail:
+          `the page's own ${family} text ("${rendered.word}" in <${rendered.element}>) measures ` +
+          `${round(rendered.real)}px, against ${round(rendered.fallback)}px in the fallback and ` +
+          `${round(rendered.candidate)}px in ${family}, so the page is rendered in its fallback`,
+      };
+    }
   }
 
   if (!probe || typeof probe.candidateWidth !== 'number' || typeof probe.fallbackWidth !== 'number') {
@@ -344,15 +373,34 @@ export function assessFontReadiness({ family, faces = [], check, probe }) {
 }
 
 /**
+ * Map the in-page probe to the decision.
+ *
+ * The probe payload and the assessment have to agree field for field across a
+ * string-eval boundary, so the mapping lives in one place. It is not ceremony:
+ * `rendered` is the only signal that sees a page keeping its fallback under
+ * `font-display: optional`, and when each command built the argument itself,
+ * all three of them left the field out and the refusal was dead code.
+ */
+export function assessFontProbe({ family, probe }) {
+  return assessFontReadiness({
+    family,
+    faces: probe.faces ?? [],
+    check: probe.check,
+    probe: probe.probe,
+    rendered: probe.rendered ?? null,
+  });
+}
+
+/**
  * The font-gate failure message.
  *
- * This is the highest-value output in the command. The site's display face is
- * fetched from a third-party CDN at runtime with a `swap` display policy, so when
- * that fetch fails the page renders in its fallback face, correctly, silently,
- * and with no console warning. A screenshot of that state is not a bad capture,
- * it is a capture of a page nobody is going to ship. So the message names the
- * font, names where it comes from, names the check that failed, and says plainly
- * that nothing was written.
+ * This is the highest-value output in the command. The faces are vendored
+ * (ADR-0019) and every one is `font-display: optional` (ADR-0026), so a page
+ * whose face did not arrive in time keeps its fallback for the whole view,
+ * correctly, silently, and with no console warning. A screenshot of that state
+ * is not a bad capture, it is a capture of a page nobody is going to ship. So
+ * the message names the font, names where it comes from, names the check that
+ * failed, and says plainly that nothing was written.
  */
 export function formatFontGateFailure({ family, url, detail }) {
   return [
