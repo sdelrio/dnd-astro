@@ -39,7 +39,7 @@ import { setTimeout as delay } from 'node:timers/promises';
 
 import { CdpClient, fetchDebuggerUrl } from './cdp.mjs';
 import { BROWSER_OVERRIDE_ENV } from './browser-paths.mjs';
-import { assessFontReadiness, formatFontGateFailure } from './capture-helpers.mjs';
+import { assessFontProbe, formatFontGateFailure } from './capture-helpers.mjs';
 import {
   buildSelectorPath,
   classifyTap,
@@ -455,24 +455,19 @@ const STATE_SCRIPT = (selector) => `(() => {
  * Gate on the display font, and say plainly why when it is not there.
  *
  * Applied to the runs whose numbers depend on the face being the one the design
- * documentation describes. The heading face is fetched from a third-party CDN
- * with a `swap` policy and a silent fallback, and the fallback has different
- * metrics: measuring a layout in it produces a number that is real, and about a
- * page nobody is going to ship.
+ * documentation describes. The heading face is vendored (ADR-0019) and refused
+ * mid-view (ADR-0026), and its fallback has different metrics: measuring a
+ * layout in it produces a number that is real, and about a page nobody is going
+ * to ship.
  *
  * The contrast run does not use this gate, and says so when it runs. A contrast
  * ratio is a relationship between two colours; the face that draws the glyphs
- * has no bearing on it, and refusing to measure contrast because a font CDN is
- * slow would be theatre rather than rigour.
+ * has no bearing on it, and refusing to measure contrast because a face is slow
+ * would be theatre rather than rigour.
  */
 async function fontGate(client, sessionId, options) {
   const probe = await evaluate(client, sessionId, fontProbeScript(options.font));
-  const gate = assessFontReadiness({
-    family: options.font,
-    faces: probe.faces,
-    check: probe.check,
-    probe: probe.probe,
-  });
+  const gate = assessFontProbe({ family: options.font, probe });
 
   if (!gate.ok) {
     log.error(formatFontGateFailure({ family: options.font, url: options.fontUrl, detail: gate.detail }));

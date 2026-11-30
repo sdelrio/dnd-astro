@@ -38,6 +38,30 @@ const { title } = Astro.props;
   <head>
     <meta charset="utf-8" />
     <title>{title}</title>
+    <!--
+      The faces this document prints in, started at parse time.
+
+      The site's own head preloads them (ADR-0026), but this document is not a
+      Starlight page and does not inherit that head. It is also the smallest
+      document on the site: the stylesheet is inline, so its first layout can
+      happen before a face fetched after the CSS parse has arrived. Under
+      `font-display: optional` that would leave the book set in the fallback,
+      which is the one thing the print artifact may not be (ADR-0019).
+    -->
+    {[
+      'Cinzel.woff2',
+      'Cinzel Ext.woff2',
+      'Bookinsanity.woff2',
+      'Bookinsanity Bold.woff2',
+      'Bookinsanity Italic.woff2',
+      'Bookinsanity Bold Italic.woff2',
+      'Scaly Sans.woff2',
+      'Scaly Sans Bold.woff2',
+      'Scaly Sans Italic.woff2',
+      'Scaly Sans Bold Italic.woff2',
+    ].map((face) => (
+      <link rel="preload" href={`/fonts/${face}`} as="font" type="font/woff2" crossorigin="anonymous" />
+    ))}
     <style is:inline set:html={starlightBaseCss()} />
   </head>
   <body>

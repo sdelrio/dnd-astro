@@ -222,6 +222,16 @@ What replaced it is the gate below. It refuses rather than warns, which is a
 stronger property than the one it took the place of: a missing face produces no
 capture at all, not a wrong one.
 
+Every face is `font-display: optional` ([ADR-0026](docs/adr/0026-optional-font-display-and-asset-caching.md)),
+so a document that laid out before its face arrived keeps the fallback for the
+whole view and never swaps. The gate's probe spans are created after the load and
+ask the face directly, which by then answers "loaded" about a page that is not
+rendered in it. So the gate also measures the first word of a real heading the
+page has already laid out, through a Range, against the same word in the face and
+in the fallback stack, and `make capture` and `make handbook` refuse when it
+matches the fallback. A run that names that state wrote nothing; nothing about it
+is a fallback capture you can still use.
+
 A green gate still says nothing about a *real* device, and `make capture` is
 still a photograph rather than a measurement. See the measuring section below
 for the questions a PNG cannot answer.

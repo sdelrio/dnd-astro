@@ -2,6 +2,7 @@ import { describe, expect, it } from 'vitest';
 
 import {
   PNG_SIGNATURE,
+  assessFontProbe,
   assessFontReadiness,
   browserCandidates,
   clearStaleCapture,
@@ -373,6 +374,97 @@ describe('assessFontReadiness', () => {
 
     expect(result.ok).toBe(false);
     expect(result.detail).toMatch(/could not measure/);
+  });
+
+  it('passes when the page text it already laid out measures as the face', () => {
+    const result = assessFontReadiness({
+      family: 'Cinzel',
+      faces: loaded,
+      check: true,
+      probe: { candidateWidth: 210.5, fallbackWidth: 260.25 },
+      rendered: { element: 'h2', word: 'Rolling', real: 122, candidate: 122, fallback: 87 },
+    });
+
+    expect(result.ok).toBe(true);
+  });
+
+  it('fails when the page kept its fallback for the whole view, which is what optional does', () => {
+    // `font-display: optional` refuses the late swap on purpose. The consequence
+    // is a document that is genuinely rendered in the fallback while the probe
+    // span, created later, renders in the loaded face. A capture of that page is
+    // a capture of a page nobody ships.
+    const result = assessFontReadiness({
+      family: 'Cinzel',
+      faces: loaded,
+      check: true,
+      probe: { candidateWidth: 210.5, fallbackWidth: 260.25 },
+      rendered: { element: 'h2', word: 'Rolling', real: 87, candidate: 122, fallback: 87 },
+    });
+
+    expect(result.ok).toBe(false);
+    expect(result.detail).toMatch(/the page is rendered in its fallback/);
+    expect(result.detail).toMatch(/"Rolling" in <h2>/);
+  });
+
+  it('does not ask the rendered-text question when the page has no text in the family', () => {
+    const result = assessFontReadiness({
+      family: 'Cinzel',
+      faces: loaded,
+      check: true,
+      probe: { candidateWidth: 210.5, fallbackWidth: 260.25 },
+      rendered: null,
+    });
+
+    expect(result.ok).toBe(true);
+  });
+
+  it('does not guess when the face and the fallback measure the same', () => {
+    // A face that is not registered makes the face probe and the fallback probe
+    // the same question. That state is the width probe's to report, not this
+    // one's, and reporting it twice would name the wrong cause.
+    const result = assessFontReadiness({
+      family: 'Cinzel',
+      faces: loaded,
+      check: true,
+      probe: { candidateWidth: 210.5, fallbackWidth: 260.25 },
+      rendered: { element: 'h2', word: 'Rolling', real: 87, candidate: 87, fallback: 87 },
+    });
+
+    expect(result.ok).toBe(true);
+  });
+});
+
+describe('assessFontProbe', () => {
+  it('carries the rendered-text signal from the in-page probe to the decision', () => {
+    // This is the seam the three commands cross: the probe returns a payload and
+    // the decision is a separate function. When each command built the argument
+    // itself, all three omitted `rendered` and the refusal it feeds was dead.
+    const result = assessFontProbe({
+      family: 'Cinzel',
+      probe: {
+        faces: [{ family: 'Cinzel', status: 'loaded' }],
+        check: true,
+        probe: { candidateWidth: 210.5, fallbackWidth: 260.25 },
+        rendered: { element: 'h2', word: 'Rolling', real: 87, candidate: 122, fallback: 87 },
+      },
+    });
+
+    expect(result.ok).toBe(false);
+    expect(result.detail).toMatch(/rendered in its fallback/);
+  });
+
+  it('treats a probe with no rendered measurement as a page with no text in the family', () => {
+    const result = assessFontProbe({
+      family: 'Cinzel',
+      probe: {
+        faces: [{ family: 'Cinzel', status: 'loaded' }],
+        check: true,
+        probe: { candidateWidth: 210.5, fallbackWidth: 260.25 },
+        rendered: null,
+      },
+    });
+
+    expect(result.ok).toBe(true);
   });
 });
 
