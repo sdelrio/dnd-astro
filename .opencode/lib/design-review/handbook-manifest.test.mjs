@@ -334,10 +334,11 @@ describe('the written manifest read back', () => {
 /**
  * The most automatic splits the committed book may carry.
  *
- * The book measured **17** when the first column was made to fill before the
- * second, the blocks were pinned inside their columns, and the vestigial print
- * rules were removed (ADR-0024): twenty-seven sheets, a cover and a contents plus
- * twenty-five content sheets. The bound is
+ * The book measured **18** when the first column was made to fill before the
+ * second, the blocks were pinned inside their columns, the framed blockquote was
+ * pinned as one block, and the vestigial print rules were removed (ADR-0024):
+ * twenty-eight sheets, a cover and a contents plus twenty-six content sheets. The
+ * bound is
  * deliberately looser than the measurement - a normal content edit may move a
  * boundary or add one - but far enough under a multiplied page count that an edit
  * which doubles the book trips it. It is a bound and not zero because a moved

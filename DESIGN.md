@@ -181,7 +181,7 @@ components:
 
 **Creative North Star: "The Golden Forest Grimoire"**
 
-D&D Companion reads as a campaign grimoire kept in a golden forest: warm bark-brown neutrals for surfaces, an amber sap accent that glows like resin, oxblood and gold-leaf headings, and mossy green stripes running through data tables. It is warm, curious, and handcrafted - closer to a shared notebook carried between sessions than to a product dashboard. The mood is set by the three D&D-inflected webfaces: Cinzel's inscriptional capitals for headings, Bookinsanity for prose, and ScalySans for tables and stat blocks.
+D&D Companion reads as a campaign grimoire kept in a golden forest: warm bark-brown neutrals for surfaces, an amber sap accent that glows like resin, oxblood and gold-leaf headings, and mossy green stripes running through data tables. It is warm, curious, and handcrafted - closer to a shared notebook carried between sessions than to a product dashboard. The mood is set by the three D&D-inflected webfaces: Cinzel's inscriptional capitals for headings, Bookinsanity for prose, and ScalySans for blockquotes, tables and stat blocks.
 
 The system is deliberately lifted and tactile. Cards sit on soft ambient shadows and rise slightly on hover; stat tiles wear a 3px accent cap like stamped leather; ability scores are cut into arch-topped plates. Nothing floats in a void - every panel feels placed on a table. Density is high but legible: the character Card is built for scanning mid-session, with compact grids, uppercase micro-labels, and monospaced numbers for anything you might add up.
 
@@ -189,7 +189,7 @@ The implementation still has a seam between two layers, now uneven. The Starligh
 
 **Key Characteristics:**
 - Warm bark neutrals and an amber "sap" accent; oxblood (light) and gold (dark) for headings.
-- Inscriptional Cinzel headings over a readable serif body; ScalySans for tabular data.
+- Inscriptional Cinzel headings over a readable serif body; ScalySans for quoted rules and tabular data.
 - Lifted, tactile surfaces: ambient card shadows, hover lift, 3px accent caps, arch-topped tiles.
 - High-density stat blocks with uppercase micro-labels and monospaced numerals.
 - A single warm palette intended to unify docs and interactive islands.
@@ -366,7 +366,7 @@ The system is lifted and tactile. Surfaces are raised on soft ambient shadows at
 ### Shadow Vocabulary
 - **card-rest** (`box-shadow: 0 1px 2px 0 rgb(0 0 0 / 0.05)`): default card and input resting state.
 - **card-hover** (`box-shadow: 0 4px 6px -1px rgb(0 0 0 / 0.1), 0 2px 4px -2px rgb(0 0 0 / 0.1)`): hover on interactive cards and active chips.
-- **aside** (`box-shadow: 0 0.25em 1.25em -0.5em rgba(0, 0, 0, 0.5)`): the advisory callout ribbon, transitioning over 400ms.
+- **aside** (`box-shadow: 0 0.25em 1.25em -0.5em rgba(0, 0, 0, 0.5)`): the advisory callout ribbon, transitioning over 400ms. The framed blockquote wears the same shadow rather than a tinted glow of its own, so the documentation layer carries one ambient shadow.
 
 ### Named Rules
 **The Lifted-Not-Floating Rule.** Every raised surface still reads as sitting on the page: shadows stay soft and low, and a tile's accent cap or border does the structural work. No hard drop shadows, no glassmorphism, no blur.
@@ -630,6 +630,7 @@ head line is the one that survived; the bar and its copy are gone.
   | danger | `#58180d` / `#c2603f` | `#58180d` / `#d98a6b` | `#f7ebe6` / `#3d1f18` |
 
   Every border steps lighter in dark: the dark fills sit close enough to the light-theme border values that the border vanished against them (tip was 1.17:1, danger 1.10:1). `tailwind.test.ts` holds every cell to 3:1 for the border and 4.5:1 for the title.
+- **Blockquote Frame:** A quoted rule drawn as an open frame rather than an indented block: 2px Oxblood (Gold Leaf in dark) rules down each side, a dot at every corner, zero radius, the top and bottom edges open, ScalySans text, and the aside's ambient shadow. It copies the frame the Golden Forest's D&D docs use, so the ink is the heading ink and the quote is marked the way the h2 above it is marked. The top dots use the blockquote's own pseudo-elements and the bottom pair borrow the last child's; `handbook-print.css` pins the frame as one block, so a sheet boundary does not split a quote across columns.
 - **Character Card:** The largest composition - a container-query card whose seven sections sit behind a **menu bar**. The bar sits on the header's own surface and closes with the same 2px gold rule the header closes with, so identity and navigation read as one band; the seven entries in reading order are Overview, Skills, Spellcasting, Inventory, Weapons, Features, Powers. It has **zero vertical padding** and 8px horizontal padding on the bar and on each entry, so it sits flush between header and sheet and reads as a menu strip rather than a control floating between two blocks; the 44px target is held by each entry's `min-height`, so the tight inset costs a thumb nothing. **A menu entry is offered only for a section with something in it** - an entry that opens an empty sheet is worse than a shorter bar - and Overview is unconditional because Vitals and Abilities render for every character. Seven entries wrap rather than scroll, and the bar **wraps below 620px of container width rather than scrolling**: a scrolling strip hides sections behind an edge most readers never find. It is a *container* query because the card is 1230px on a character sheet and ~358px in a two-column roster at the same viewport, and it is the card, not the window, that has to fit.
 
   **The display mode decides what the menu does, not what it holds - the two are different instruments.** At `medium` (the roster) it is a standard `role="tablist"`: roving `tabindex`, one Tab press leaves the bar, the arrows and Home/End move within it, activation follows focus because every panel is already in the DOM, and selection rides four channels, never colour alone - `aria-selected`, a weight step from 500 to 600, a colour step from bark-600 to Oxblood (Sap Amber in dark), and a 2px marker at the entry's lower edge in that same ink. Sap Amber rather than Gold Leaf because this is an interactive selection state and DESIGN.md reserves Sap Amber for exactly that; it also measures better on the dark bar, 6.02:1 where Gold Leaf reaches 4.67:1. Every panel is server-rendered and hidden with `x-show`, so switching reveals rather than fetches. At `large` it is a `<nav>` of `<a href="#...">` and every section is rendered visible, because a full character sheet is already a page-long scroll and hiding five of six sections costs the reader their sense of the whole character. That mode carries no `x-data`, no `x-show` and no `x-cloak`, so **the large sheet needs no JavaScript for its menu** - a fragment identifier is the whole mechanism, and selection states are absent

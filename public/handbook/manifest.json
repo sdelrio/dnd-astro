@@ -1,7 +1,7 @@
 {
   "version": 2,
   "sourceHash": "48d635cb9537b5b2dc7830573c86da13d0001fcde48e07fe54ee469a9cd27939",
-  "sheetCount": 27,
+  "sheetCount": 28,
   "sources": [
     {
       "slug": "dnd/character-creation",
@@ -65,7 +65,7 @@
       "part": 1,
       "parts": 1,
       "section": "",
-      "textHash": "bdcc4c6c38d3846e9e790b35487941c815ccfc8a3e61fbcbca544a51e661bbc9"
+      "textHash": "f0c6875c3101b6f8204101c1751774bd66e2247329b66ecfad1cfb36a3761e5f"
     },
     {
       "number": 3,
@@ -76,7 +76,7 @@
       "part": 1,
       "parts": 2,
       "section": "Standard Array",
-      "textHash": "98d878a522c8d7b4b771def4acd3db2dae8b9fe8dc09c05732c5e92bcaef1db9"
+      "textHash": "2ed34c2c2b6e2713572bf29a8f94e7728f10e0f9b58be722be42f288e5ff4a96"
     },
     {
       "number": 4,
@@ -87,7 +87,7 @@
       "part": 2,
       "parts": 2,
       "section": "",
-      "textHash": "08d4ae1b1a9cf8218b65397782f3620e99dcd32609a6591ff98c61099f55a6f9"
+      "textHash": "3a89860ed64b7c02b1942ed7cc7045bc75f6ec1358ad5add27d71758fd75f1ab"
     },
     {
       "number": 5,
@@ -98,7 +98,7 @@
       "part": 1,
       "parts": 1,
       "section": "Paladin",
-      "textHash": "085440246275f89f0d1ce963e1c034f1a07b17e4fc9e3e4f28ad017cf227e477"
+      "textHash": "39f8e7b4ab265bcbb15fe1cade7a51cc150f4eabf38f91676071b2eb65b33baa"
     },
     {
       "number": 6,
@@ -109,7 +109,7 @@
       "part": 1,
       "parts": 2,
       "section": "Injury Treatment",
-      "textHash": "cb934aa0da4c2d4360f93218200ccffce7ab7a32e39bfb0acd9a23b08139224f"
+      "textHash": "41dc9388ff8492cd06ea1863b37ca8198052ded77a173be89f970bea513fd9ac"
     },
     {
       "number": 7,
@@ -120,7 +120,7 @@
       "part": 2,
       "parts": 2,
       "section": "Injury Severity Table",
-      "textHash": "1cb1e36961ee0b328569bec8234b3e4bec85b5fcc990351407d4570bb43345cb"
+      "textHash": "6b2002d77237b8dc090215b19aa1185191a303ab9b9ef13e9f7cbaa93e939ec7"
     },
     {
       "number": 8,
@@ -131,7 +131,7 @@
       "part": 1,
       "parts": 2,
       "section": "General Magic Rules",
-      "textHash": "8084f4f77a8524e7d8a33d912065377d89d771133aaa6b202e49106a0048aa34"
+      "textHash": "13bd9af36777b0a72c23d7d5012ba154659aea158c0a19189f156233cc1c9c13"
     },
     {
       "number": 9,
@@ -142,7 +142,7 @@
       "part": 2,
       "parts": 2,
       "section": "Resurrection weakness",
-      "textHash": "7231547152cb4fe75685609052869524178c5bf0184299938d550b1adf7b3f83"
+      "textHash": "477779ce0d806aabeed18a9ed5ec1b6c8a2e155f48c0c84bcc2e52a748167c96"
     },
     {
       "number": 10,
@@ -153,7 +153,7 @@
       "part": 1,
       "parts": 2,
       "section": "Light Armor",
-      "textHash": "49f673ea22512ce7b0ced1ac64fccb92d0a5cc246cf86f3a4846543a3b3beef1"
+      "textHash": "04b3365f69499b3c1f033d95d1ef3595c751ed007294871f49406d4f989e7ee2"
     },
     {
       "number": 11,
@@ -164,7 +164,7 @@
       "part": 2,
       "parts": 2,
       "section": "Armor Sizes",
-      "textHash": "549d1fda851eb5579d17c320d6a7a031eba309c584bb399a9dff4c523bb2b218"
+      "textHash": "497a42023fce18e8d982e55b07feaabd2b9e6063982c5c24fdb98cc01ebecafb"
     },
     {
       "number": 12,
@@ -173,9 +173,9 @@
       "source": "dnd/skills",
       "title": "Skills",
       "part": 1,
-      "parts": 12,
+      "parts": 13,
       "section": "Rolling skill checks without proficiency",
-      "textHash": "ec2b33358ad480301ad25c0a1af9b8c690903c134d12887219e1da314c9e2a43"
+      "textHash": "c375e8aff3da7ee147527a00e9a3fb21064ba0e1d130c0fae6fb2d7c6a1ea7ba"
     },
     {
       "number": 13,
@@ -184,9 +184,9 @@
       "source": "dnd/skills",
       "title": "Skills",
       "part": 2,
-      "parts": 12,
+      "parts": 13,
       "section": "Calculate value of gathered ingredients",
-      "textHash": "a49e82e64d99b6acb20bf844c8126786ee3e493460daa43a9e9c2fe5799ca803"
+      "textHash": "7c6886029868b4188b7289ee7165468b8105fe84bbe2e6686aac96c3261a3c3a"
     },
     {
       "number": 14,
@@ -195,9 +195,9 @@
       "source": "dnd/skills",
       "title": "Skills",
       "part": 3,
-      "parts": 12,
+      "parts": 13,
       "section": "Brewer’s Supplies (Intelligence)",
-      "textHash": "0f45c614a97f193f21ba8709d75e87fb2cb768830007d9132fdd03407d7871b1"
+      "textHash": "e1b61430e0a02a5a879ec84320b0696c048f2cbbf1997c0878b2de8cc62dd404"
     },
     {
       "number": 15,
@@ -206,9 +206,9 @@
       "source": "dnd/skills",
       "title": "Skills",
       "part": 4,
-      "parts": 12,
+      "parts": 13,
       "section": "Jeweler’s Tools (Intelligence)",
-      "textHash": "d57f5b87b43862eb72cda45762f2937715539def461514044a3acf24c8859e61"
+      "textHash": "413f19634cc8ea223f7d68cd4ff70cfa247575f9ecd803807b12ba5de9d0699e"
     },
     {
       "number": 16,
@@ -217,9 +217,9 @@
       "source": "dnd/skills",
       "title": "Skills",
       "part": 5,
-      "parts": 12,
+      "parts": 13,
       "section": "Smith’s Tools (Strength)",
-      "textHash": "ac1947fe97410e853a56cda3608cd661900b6ce572153d5e04553b1acc1d75b1"
+      "textHash": "540760dbee1d44421123c96d98d72969881fb43941bc19313e0c1463d806c100"
     },
     {
       "number": 17,
@@ -228,9 +228,9 @@
       "source": "dnd/skills",
       "title": "Skills",
       "part": 6,
-      "parts": 12,
+      "parts": 13,
       "section": "Tinker’s Tools (Dexterity)",
-      "textHash": "4f5262e7ab27c05ff8d297e44b93045564627aa7eb71fcb21746b7a1d756cb30"
+      "textHash": "8c99172853307a92dfb26b6a6d760e44081db909bb5e3ffc32f18a4e86a687de"
     },
     {
       "number": 18,
@@ -239,9 +239,9 @@
       "source": "dnd/skills",
       "title": "Skills",
       "part": 7,
-      "parts": 12,
-      "section": "The Advanced Tools",
-      "textHash": "c9c8a47937dca32b64ed851d7d517d10340f43a1f86101c4a9616ff19a22f112"
+      "parts": 13,
+      "section": "Woodcarver’s Tools (Dexterity)",
+      "textHash": "c2f39097cb5bd3338969cc02029d261b1e7f4567b4e3445c2c059ffa1a5a86c8"
     },
     {
       "number": 19,
@@ -250,9 +250,9 @@
       "source": "dnd/skills",
       "title": "Skills",
       "part": 8,
-      "parts": 12,
+      "parts": 13,
       "section": "Poisoner’s Kit (Intelligence)",
-      "textHash": "209fbd9ebd0058e0a0c66c7ac38be2e81eb9816ec8375f86a11273748ba8dcab"
+      "textHash": "b20972c70735bf042d3e0a00f8d01c49d62ec87076edeebffa9e10d7d40655e4"
     },
     {
       "number": 20,
@@ -261,9 +261,9 @@
       "source": "dnd/skills",
       "title": "Skills",
       "part": 9,
-      "parts": 12,
+      "parts": 13,
       "section": "Calligrapher’s Supplies (Dexterity)",
-      "textHash": "5313309e0d4de4e2cf07e2730d0ca8d7a02a16fbb3c455d97c2a437207d9e120"
+      "textHash": "0c415b7fcc74fb569764b42ba87d740fa6300436536ce6d6b3ed6a3252645fbf"
     },
     {
       "number": 21,
@@ -272,9 +272,9 @@
       "source": "dnd/skills",
       "title": "Skills",
       "part": 10,
-      "parts": 12,
-      "section": "",
-      "textHash": "af843b2250c31ff6e3cf47573b243bb5a0787e07466f4fd53f64fb27c79e86fc"
+      "parts": 13,
+      "section": "Alchemist’s Supplies (Intelligence)",
+      "textHash": "08fb58d2e57ef1452e5af3c01e05dd4121485a565a5b7aeaa87e89787b673dc3"
     },
     {
       "number": 22,
@@ -283,9 +283,9 @@
       "source": "dnd/skills",
       "title": "Skills",
       "part": 11,
-      "parts": 12,
+      "parts": 13,
       "section": "",
-      "textHash": "46ab02857398723f5bcc7ae1c922ea4f1bb3b8a10d2c8094becde56318f9a3ec"
+      "textHash": "6d0e0976889100f15e502e49a7dcace940607a4177ad937f59fae12ec3552fda"
     },
     {
       "number": 23,
@@ -294,20 +294,20 @@
       "source": "dnd/skills",
       "title": "Skills",
       "part": 12,
-      "parts": 12,
+      "parts": 13,
       "section": "Other Tools",
-      "textHash": "879fd5a20d8c8e08aea657e966e241d01447056feb76c7968c97fde1e80e2b12"
+      "textHash": "822b587e8f31c0c994f35d7a08e4b85e85c53cd2a0fca07c9727d325041a616e"
     },
     {
       "number": 24,
       "page": 24,
       "kind": "source",
-      "source": "dnd/weapon-mastery",
-      "title": "Weapon Master Property",
-      "part": 1,
-      "parts": 3,
-      "section": "Weapon Master table",
-      "textHash": "4e723343207d8d8d30b3a9fc4d48a83ae2587fcf04ec2e1c736f1affe31f9892"
+      "source": "dnd/skills",
+      "title": "Skills",
+      "part": 13,
+      "parts": 13,
+      "section": "Gaming Set (Wisdom)",
+      "textHash": "e68592d2dd9cd0963199c2ccb27a37f31eac87f2d10991e866916792b750fe91"
     },
     {
       "number": 25,
@@ -315,10 +315,10 @@
       "kind": "source",
       "source": "dnd/weapon-mastery",
       "title": "Weapon Master Property",
-      "part": 2,
+      "part": 1,
       "parts": 3,
-      "section": "Cleave",
-      "textHash": "fda99eb7a1934c67103d383a79fc971585a7292e2a7d5497191595fbc3403410"
+      "section": "Weapon Master table",
+      "textHash": "cb29de033bdb1939d292028e6ffb3ae920d00bba072cccf62ac9f94977a60f86"
     },
     {
       "number": 26,
@@ -326,21 +326,32 @@
       "kind": "source",
       "source": "dnd/weapon-mastery",
       "title": "Weapon Master Property",
-      "part": 3,
+      "part": 2,
       "parts": 3,
-      "section": "Powerful",
-      "textHash": "e8422357180a1e456f4c8eb09b57db4021e2a69f3facba0a1bd51e4d9442fed2"
+      "section": "Cleave",
+      "textHash": "2bb9afb693e6cd483687a53e7f6323d09d5bdc2959f5e4f1d178dd9aa97a3f60"
     },
     {
       "number": 27,
       "page": 27,
+      "kind": "source",
+      "source": "dnd/weapon-mastery",
+      "title": "Weapon Master Property",
+      "part": 3,
+      "parts": 3,
+      "section": "Powerful",
+      "textHash": "5dd4a1c7ec9d5751c1f814b6b3ddc1f0015417c0f67f585e529a6e2b2e2606b8"
+    },
+    {
+      "number": 28,
+      "page": 28,
       "kind": "source",
       "source": "dnd/weapon-properties",
       "title": "Weapon Properties",
       "part": 1,
       "parts": 1,
       "section": "Simple Melee Weapons",
-      "textHash": "aab10e2831d383dacbada5d2d29da1cda3ea76f94ba150ac275082015b0f8bdd"
+      "textHash": "1fe238ccf03cda3599c9308b810edb1f3310be4844b2b65aceeee9848f12f13f"
     }
   ],
   "splits": [
@@ -402,47 +413,53 @@
       "source": "dnd/skills",
       "sheet": 18,
       "kind": "div",
-      "label": "div at h2 \"The Advanced Tools\""
+      "label": "div at h2 \"Woodcarver’s Tools (Dexterity)\""
     },
     {
       "source": "dnd/skills",
       "sheet": 19,
-      "kind": "div",
-      "label": "div at h2 \"Poisoner’s Kit (Intelligence)\""
+      "kind": "table",
+      "label": "table at \"Craft Materials Cost Workday Difficulty Class An…\""
     },
     {
       "source": "dnd/skills",
       "sheet": 20,
-      "kind": "div",
-      "label": "div at h2 \"Calligrapher’s Supplies (Dexterity)\""
+      "kind": "table",
+      "label": "table at \"Craft Materials Cost Workday Difficulty Class An…\""
     },
     {
       "source": "dnd/skills",
       "sheet": 21,
-      "kind": "aside",
-      "label": "aside at \"Raw MaterialsTo make an item, you need three thi…\""
+      "kind": "p",
+      "label": "p at \"You must have the spell prepared in each day of…\""
     },
     {
       "source": "dnd/skills",
       "sheet": 22,
-      "kind": "aside",
-      "label": "aside at \"DangerAdditionally, when a creature attempting t…\""
+      "kind": "div",
+      "label": "div at h2 \"Alchemical Potions\""
     },
     {
       "source": "dnd/skills",
       "sheet": 23,
-      "kind": "table",
-      "label": "table at \"Magical Effect Affinity Creature Type Abjuration…\""
+      "kind": "div",
+      "label": "div at \"STEP 1 - ALCHEMICAL BASESection titled “STEP 1 -…\""
+    },
+    {
+      "source": "dnd/skills",
+      "sheet": 24,
+      "kind": "div",
+      "label": "div at h2 \"Gaming Set (Wisdom)\""
     },
     {
       "source": "dnd/weapon-mastery",
-      "sheet": 25,
+      "sheet": 26,
       "kind": "div",
       "label": "div at h2 \"Cleave\""
     },
     {
       "source": "dnd/weapon-mastery",
-      "sheet": 26,
+      "sheet": 27,
       "kind": "div",
       "label": "div at h2 \"Powerful\""
     }
