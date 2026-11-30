@@ -31,6 +31,13 @@ describe('rewriteTmpPath', () => {
     expect(rewriteTmpPath(input, REPO)).toEqual({ path: input, redirected: false });
   });
 
+  it('does not nest a second tmp level when the repo itself lives under /tmp', () => {
+    const repoUnderTmp = '/tmp/site';
+    const input = path.join(repoUnderTmp, 'tmp', 'notes.md');
+
+    expect(rewriteTmpPath(input, repoUnderTmp)).toEqual({ path: input, redirected: false });
+  });
+
   it('leaves relative tmp paths untouched', () => {
     expect(rewriteTmpPath('tmp/notes.md', REPO)).toEqual({ path: 'tmp/notes.md', redirected: false });
   });
