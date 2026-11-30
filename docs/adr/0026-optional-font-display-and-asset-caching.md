@@ -87,12 +87,27 @@ accepts, and it is also the state ADR-0019's gate already knows how to refuse.
 
 ### The preloads are the warm path
 
-`Cinzel.woff2`, `Bookinsanity.woff2` and `Bookinsanity Bold.woff2` are preloaded
-with `as="font"`, `type="font/woff2"` and `crossorigin="anonymous"`. The display
-face was the only one before; the two body faces are what the sidebar and every
-paragraph use, and the bold file is the one Starlight's 600 weight selects. Each
-`href` must stay byte-identical to the `src` a `@font-face` asks for, or the
-browser discards the preload and fetches twice, which is asserted.
+`Cinzel.woff2`, `Bookinsanity.woff2`, `Bookinsanity Bold.woff2`,
+`Scaly Sans.woff2` and `Scaly Sans Bold.woff2` are preloaded with `as="font"`,
+`type="font/woff2"` and `crossorigin="anonymous"`. The display face was the only
+one before; the two body faces are what the sidebar and every paragraph use, and
+the bold file is the one Starlight's 600 weight selects. Each `href` must stay
+byte-identical to the `src` a `@font-face` asks for, or the browser discards the
+preload and fetches twice, which is asserted.
+
+The two Scaly Sans faces were added after the first version of this ADR, and they
+are the clearest demonstration of the mechanism. The face is set on tables,
+quotes, asides and the micro-label utility, so it is discovered at first layout
+rather than at stylesheet parse, and the deadline is already gone by then. The
+document then keeps the fallback for its whole life while nothing reports it:
+`document.fonts.check()` said the face was loaded and the network panel showed a
+200, but text set in `ScalySans` measured 481.30px at 48px, exactly the generic
+serif's width, and the file loaded directly as a `FontFace` measured 487px. On
+the deployed site the fallback was load one and the real face was loads two and
+three, which came from the memory cache in 0ms. On the dev server it was every
+load, because Vite serves `public/` with `Cache-Control: no-cache`, so the face
+was revalidated on every document and never arrived early enough. Preloading both
+weights measured 487px on a cold first load.
 
 ### The browser is allowed to keep them
 

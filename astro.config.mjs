@@ -55,6 +55,18 @@ export default defineConfig({
       // only the display face left the menu as the one thing that always
       // painted in Georgia first. The faces use `font-display: optional`
       // (ADR-0026), which is what turns "arrives early" into "never flips".
+      //
+      // The table face is here for the third time the same mechanism bites, and
+      // it is the one that is easiest to miss because nothing reports it. Under
+      // `optional` a face discovered at first table or aside layout has already
+      // missed the deadline, so the document keeps the fallback for its whole
+      // life while `document.fonts` still says "loaded" and the network panel
+      // still shows a 200. Measured before these two preloads: text set in
+      // `ScalySans` measured 481.30px at 48px, the exact width of the generic
+      // serif fallback, and the table painted in Bookinsanity; with them the
+      // first cold load measured 487px, which is the face. Both weights are
+      // preloaded because tables, asides and the micro-label utility set
+      // headings and figures in bold.
       head: [
         {
           tag: 'link',
@@ -81,6 +93,26 @@ export default defineConfig({
           attrs: {
             rel: 'preload',
             href: '/fonts/Bookinsanity Bold.woff2',
+            as: 'font',
+            type: 'font/woff2',
+            crossorigin: 'anonymous',
+          },
+        },
+        {
+          tag: 'link',
+          attrs: {
+            rel: 'preload',
+            href: '/fonts/Scaly Sans.woff2',
+            as: 'font',
+            type: 'font/woff2',
+            crossorigin: 'anonymous',
+          },
+        },
+        {
+          tag: 'link',
+          attrs: {
+            rel: 'preload',
+            href: '/fonts/Scaly Sans Bold.woff2',
             as: 'font',
             type: 'font/woff2',
             crossorigin: 'anonymous',

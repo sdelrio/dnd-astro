@@ -102,6 +102,14 @@ describe('vendored display face', () => {
     // requests is discarded by the browser, which then fetches the face a
     // second time. Nothing errors and the page looks correct, so nothing else
     // would notice.
+    //
+    // The table face belongs in this list, not beside it. Under
+    // `font-display: optional` a face discovered at table and aside layout is
+    // discovered too late and the document keeps the fallback permanently:
+    // measured at 481.30px against a generic serif's 481.30px while the file
+    // itself measures 487px, with `document.fonts.check()` reporting the face
+    // as loaded the whole time. Preloading it is what makes the table paint in
+    // ScalySans rather than in Bookinsanity.
     const preloaded = [...astroConfig.matchAll(/rel:\s*'preload'[\s\S]*?href:\s*'([^']+)'/g)].map(
       ([, href]) => href,
     );
@@ -111,6 +119,8 @@ describe('vendored display face', () => {
       '/fonts/Cinzel.woff2',
       '/fonts/Bookinsanity.woff2',
       '/fonts/Bookinsanity Bold.woff2',
+      '/fonts/Scaly Sans.woff2',
+      '/fonts/Scaly Sans Bold.woff2',
     ]);
     for (const href of preloaded) {
       expect({ href, declared: declared.has(href) }).toEqual({ href, declared: true });
@@ -125,7 +135,7 @@ describe('vendored display face', () => {
       .split("rel: 'preload'")
       .slice(1)
       .map((rest) => rest.slice(0, rest.indexOf('}')));
-    expect(blocks).toHaveLength(3);
+    expect(blocks).toHaveLength(5);
     for (const block of blocks) {
       expect(block).toMatch(/as:\s*'font'/);
       expect(block).toMatch(/type:\s*'font\/woff2'/);
