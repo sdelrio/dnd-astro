@@ -7,10 +7,21 @@ updates:
     schedule:
       interval: "weekly"
     groups:
+      # Dependabot assigns a dependency to the first matching group, so the
+      # Astro group has to stay above the catch-all.
       astro-and-starlight:
         patterns:
           - "astro"
           - "@astrojs/*"
+      npm-minor-and-patch:
+        patterns:
+          - "*"
+        exclude-patterns:
+          - "astro"
+          - "@astrojs/*"
+        update-types:
+          - "minor"
+          - "patch"
 
   # GitHub Actions - no workflows exist yet, future-proofing.
   - package-ecosystem: "github-actions"
