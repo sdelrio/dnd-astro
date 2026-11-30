@@ -483,11 +483,12 @@ Two tests read it back off disk, and both are gates rather than reports:
 - **The suite fails when the split count exceeds its bound.** The gate is a
   `MAX_AUTOMATIC_SPLITS` constant in `handbook-manifest.test.mjs`, not a demand for
   zero: a boundary is the generator's choice now, so an edit that moves one is not a
-  regression, but an edit that multiplies the page count is. The book measured **17
-  automatic splits** at 27 sheets - a cover, a contents and twenty-five content
+  regression, but an edit that multiplies the page count is. The book measured **18
+  automatic splits** at 28 sheets - a cover, a contents and twenty-six content
   sheets - after the two interactive tools were dropped, the blocks were pinned
-  inside their columns, the first column was made to fill before the second, and the
-  vestigial print rules were removed, and the bound allows 30. A doubled book would
+  inside their columns, the first column was made to fill before the second, the
+  vestigial print rules were removed, and the framed blockquote was pinned as one
+  block, and the bound allows 30. A doubled book would
   run well past it. Clearing a split by authoring an `hr` no longer does anything;
   the constant is the gate.
 - One page needed more than prose: `dnd/weapon-mastery` prints in one column

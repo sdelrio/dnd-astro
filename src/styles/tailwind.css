@@ -363,6 +363,95 @@
   border-top-color: var(--color-gold-rule-dark);
 }
 
+/* The blockquote, framed.
+
+   Copied from the Weapon Properties page of the Golden Forest site, where a
+   rules quote is marked rather than indented: a 2px ink down each side, a dot
+   at every corner, and a soft shadow. The top and bottom edges stay open, so
+   the frame reads as a pressed card instead of a box.
+
+   The ink is the heading colour - `oxblood` in light, `gold` in dark - which is
+   what the reference's `--ifm-heading-color` resolves to on its D&D pages.
+
+   The shadow is the aside's, not the reference's gold-tinted glow. The
+   documentation layer has one ambient shadow, declared on `.starlight-aside`,
+   and a quote should sit on the page with the same weight as every other
+   lifted block rather than carry a second, warmer glow of its own. There is no
+   hover step for the same reason: nothing else in the layer deepens its shadow
+   when pointed at. The 400ms ease is copied along with the aside's declaration
+   rather than chosen here: nothing in this rule changes the shadow, and nothing
+   does on the aside either.
+
+   Starlight's own blockquote is a 1px start border and a 1rem start pad; the
+   `border-inline` and `padding` here replace both. The UA side margins are
+   reset too: the reference's frame spans the text column, and a 40px default
+   indent would leave it short.
+
+   The dots use the blockquote's own pseudo-elements for the top corners and the
+   last child's for the bottom pair, because a box only has four. They are
+   absolutely positioned against the blockquote (whose box is now `relative`),
+   not against the last child, so the bottom pair lands on the frame's bottom
+   edge whether that child is a paragraph or a list. That relies on the last
+   child being static: a nested quote would reuse the same pseudo-elements, and
+   a positioned last child (a code block) would move the bottom pair onto
+   itself. Both are noted rather than guarded - every quote today is a single
+   paragraph, and a guard that guesses the next shape would be worse than the
+   note. */
+.sl-markdown-content blockquote:not(:where(.not-content *)) {
+  --dnd-quote-ink: var(--color-oxblood);
+
+  border: 0;
+  border-inline: 2px solid var(--dnd-quote-ink);
+  border-radius: 0;
+  margin: 0.75rem 0 1.5rem;
+  padding: 0.5rem 1rem;
+  font-family: var(--sl-font-table);
+  font-size: 1rem;
+  position: relative;
+  box-shadow: 0.0em 0.25em 1.25em -0.5em rgba(0, 0, 0, 0.5);
+  transition: box-shadow 0.4s ease-in-out;
+}
+
+.sl-markdown-content blockquote:not(:where(.not-content *))::before,
+.sl-markdown-content blockquote:not(:where(.not-content *))::after,
+.sl-markdown-content blockquote:not(:where(.not-content *)) > :last-child::before,
+.sl-markdown-content blockquote:not(:where(.not-content *)) > :last-child::after {
+  content: '';
+  position: absolute;
+  width: 0.36em;
+  height: 0.36em;
+  border-radius: 50%;
+  background-color: var(--dnd-quote-ink);
+}
+
+.sl-markdown-content blockquote:not(:where(.not-content *))::before {
+  top: -0.18em;
+  left: 0;
+  transform: translateX(-66%);
+}
+
+.sl-markdown-content blockquote:not(:where(.not-content *))::after {
+  top: -0.18em;
+  right: 0;
+  transform: translateX(66%);
+}
+
+.sl-markdown-content blockquote:not(:where(.not-content *)) > :last-child::before {
+  bottom: 0;
+  left: 0;
+  transform: translate(-66%, 50%);
+}
+
+.sl-markdown-content blockquote:not(:where(.not-content *)) > :last-child::after {
+  bottom: 0;
+  right: 0;
+  transform: translate(66%, 50%);
+}
+
+:root[data-theme='dark'] .sl-markdown-content blockquote:not(:where(.not-content *)) {
+  --dnd-quote-ink: var(--color-gold);
+}
+
 /* D&D theme heading colors and underlines */
 .sl-markdown-content h2:not(:where(.not-content *)) {
   border-bottom: 2px solid #c9ad6a;

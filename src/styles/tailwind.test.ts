@@ -456,3 +456,73 @@ describe('the horizontal rule', () => {
     expect(contrast('#867347', '#2e2421')).toBeGreaterThanOrEqual(3);
   });
 });
+
+describe('the blockquote frame', () => {
+  // Copied from the Weapon Properties page of the Golden Forest site, where a
+  // rules quote is framed rather than indented: two 2px inks down the sides and
+  // a dot at each corner. The frame is a marker, so it is drawn in the heading
+  // ink and never in the action accent - oxblood in light, gold in dark, exactly
+  // the pairing every heading uses. Losing the step would leave an oxblood frame
+  // on bark-black, where it disappears.
+  const base = rule('blockquote:not(:where(.not-content *))').body;
+  const dark = rule('blockquote:not(:where(.not-content *))', 'dark').body;
+
+  it('draws only the two side rules, so the frame is open top and bottom', () => {
+    expect(base).toContain('border: 0;');
+    expect(base).toContain('border-inline: 2px solid var(--dnd-quote-ink);');
+  });
+
+  // The frame is not text, so the 3:1 non-text threshold applies rather than
+  // 4.5:1. Both inks clear it against the surface they are drawn on.
+  it('marks the frame in the heading ink, which steps with the theme', () => {
+    expect(base).toContain('--dnd-quote-ink: var(--color-oxblood);');
+    expect(dark).toContain('--dnd-quote-ink: var(--color-gold);');
+    expect(contrast('#58180d', '#f8f6f5')).toBeGreaterThanOrEqual(3);
+    expect(contrast('#c68000', '#1b1716')).toBeGreaterThanOrEqual(3);
+  });
+
+  // A box has four corners and only two pseudo-elements, so the bottom pair
+  // borrows the last child's. The dots read the frame's ink, so they cannot
+  // drift to a second colour.
+  it('puts a dot at every corner, using the last child for the bottom pair', () => {
+    expect(parsed).toMatch(/blockquote:not\(:where\(\.not-content \*\)\)::before,/);
+    expect(parsed).toMatch(/blockquote:not\(:where\(\.not-content \*\)\)::after,/);
+    expect(parsed).toMatch(/ > :last-child::before/);
+    expect(parsed).toMatch(/ > :last-child::after/);
+    const dots = parsed.match(/::before,[^{]*> :last-child::after\s*\{([^}]*)\}/)?.[1] ?? '';
+    expect(dots).toContain('width: 0.36em;');
+    expect(dots).toContain('border-radius: 50%;');
+    expect(dots).toContain('background-color: var(--dnd-quote-ink);');
+  });
+
+  // The dots are absolutely positioned, so the frame's own `relative` and each
+  // dot's offset are what put them on the corners. Without these the dots land
+  // on whatever ancestor happens to be positioned, and deleting the offsets
+  // would otherwise leave every other test green.
+  it('positions the dots on the frame corners', () => {
+    expect(base).toContain('position: relative;');
+    expect(parsed).toMatch(
+      /blockquote:not\(:where\(\.not-content \*\)\)::before\s*\{[^}]*top: -0\.18em;[^}]*left: 0;[^}]*transform: translateX\(-66%\);/,
+    );
+    expect(parsed).toMatch(
+      /blockquote:not\(:where\(\.not-content \*\)\)::after\s*\{[^}]*top: -0\.18em;[^}]*right: 0;[^}]*transform: translateX\(66%\);/,
+    );
+    expect(parsed).toMatch(
+      / > :last-child::before\s*\{[^}]*bottom: 0;[^}]*left: 0;[^}]*transform: translate\(-66%, 50%\);/,
+    );
+    expect(parsed).toMatch(
+      / > :last-child::after\s*\{[^}]*bottom: 0;[^}]*right: 0;[^}]*transform: translate\(66%, 50%\);/,
+    );
+  });
+
+  // The quote wears the layer's one ambient shadow rather than the reference's
+  // gold-tinted glow. Asserted against the aside's own declaration rather than
+  // against a literal, so the two cannot drift apart: if the aside shadow moves,
+  // the quote moves with it.
+  it('wears the aside shadow, so the layer has one ambient shadow', () => {
+    const shadow = base.match(/box-shadow:\s*([^;]+);/)?.[1].trim();
+    const aside = rule('.starlight-aside').body.match(/box-shadow:\s*([^;]+);/)?.[1].trim();
+    expect(shadow).toBe(aside);
+    expect(shadow).toBe('0.0em 0.25em 1.25em -0.5em rgba(0, 0, 0, 0.5)');
+  });
+});

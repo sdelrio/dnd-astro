@@ -270,11 +270,17 @@ body {
    while the block it introduces began in the next. The heading's own wrapper is
    the flow child, not the `h3` inside it, so break-after is declared on the
    wrapper as well. A list taller than a column still breaks: the browser ignores
-   break-inside: avoid when there is nowhere else for the block to go. */
+   break-inside: avoid when there is nowhere else for the block to go.
+
+   A blockquote is one block too. Its frame is drawn from the block's own box -
+   two side rules and four corner dots positioned against it - so a quote split
+   across the gutter would leave the dots on the first column and the bottom
+   pair at the foot of the second, framing nothing. */
 [data-handbook-flow] p,
 [data-handbook-flow] ul,
 [data-handbook-flow] ol,
 [data-handbook-flow] li,
+[data-handbook-flow] blockquote,
 [data-handbook-flow] h1,
 [data-handbook-flow] h2,
 [data-handbook-flow] h3,
