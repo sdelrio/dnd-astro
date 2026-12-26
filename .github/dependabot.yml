@@ -6,6 +6,8 @@ updates:
     directory: "/"
     schedule:
       interval: "weekly"
+      day: "saturday"
+    open-pull-requests-limit: 1
     groups:
       # Dependabot assigns a dependency to the first matching group, so the
       # Astro group has to stay above the catch-all.
@@ -28,9 +30,11 @@ updates:
     directory: "/"
     schedule:
       interval: "weekly"
+      day: "saturday"
 
   # Terraform provider for the Cloudflare resources in /terraform.
   - package-ecosystem: "terraform"
     directory: "/terraform"
     schedule:
       interval: "weekly"
+      day: "saturday"
