@@ -31,6 +31,10 @@ updates:
     schedule:
       interval: "weekly"
       day: "saturday"
+    groups:
+      github-actions:
+        patterns:
+          - "*"
 
   # Terraform provider for the Cloudflare resources in /terraform.
   - package-ecosystem: "terraform"
@@ -38,3 +42,4 @@ updates:
     schedule:
       interval: "weekly"
       day: "saturday"
+    open-pull-requests-limit: 1
