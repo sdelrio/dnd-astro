@@ -230,10 +230,15 @@ describe('FeatExplorer surface', () => {
     const pseudos = [...bare.matchAll(/([^{}\n]*::(?:before|after))\s*\{/g)].map((m) => m[1].trim());
 
     // Sorted, so a cosmetic reorder of the stylesheet is not a failure but a
-    // fourth pseudo-element still is.
+    // fifth pseudo-element still is. The two added by the feat dialog are the
+    // card's stretched hit area and the modal panel's own 3px cap, reusing the
+    // root panel's cap construction.
     expect([...pseudos].sort()).toEqual([
+      '.fx-card-open::before',
+      '.fx-card-open:focus-visible::before',
       '.fx-chip::before',
       '.fx-control::after',
+      '.fx-dialog-panel::before',
       '.fx-legend-note::before',
       '[data-fx]::before',
     ]);
@@ -293,7 +298,7 @@ describe('FeatExplorer surface', () => {
 
   // The card edge is the panel's full Gold Rule rather than its 42% hairline.
   // The fill step alone is about 1.06:1 in light (Bark 200 on Bark 100), which
-  // left 219 cards held entirely by a faint outline. The rule is 1px in both
+  // left 248 cards held entirely by a faint outline. The rule is 1px in both
   // themes, so it must stay one step under the 2px head rule and the 3px cap -
   // strengthening the edge is not allowed to promote a card border to a
   // structural cue.
@@ -322,17 +327,100 @@ describe('FeatExplorer surface', () => {
   });
 });
 
+describe('FeatExplorer card activation and modal', () => {
+  const style = source.match(/<style is:global>([\s\S]*?)<\/style>/)![1];
+
+  it('makes the card a native button target inside its heading, without nesting controls', () => {
+    const card = source.match(/<article class="fx-card"[\s\S]*?<\/article>/)![0];
+    const heading = card.match(/<h3 class="fx-name">[\s\S]*?<\/h3>/)![0];
+    expect(heading).toContain('<button');
+    expect(heading).toContain('type="button"');
+    expect(heading).toContain('class="fx-card-open"');
+    expect(heading).toContain('aria-haspopup="dialog"');
+    expect([...card.matchAll(/<button\b/g)]).toHaveLength(1);
+    expect(card).not.toMatch(/<(?:a|input|select|textarea)\b/);
+    // The button holds only its text, never the card's block content.
+    const button = heading.match(/<button[\s\S]*?<\/button>/)![0];
+    expect(button).not.toMatch(/<(?:div|p|ul|li|h[1-6])\b/);
+  });
+
+  it('stretches the card button over the card and keeps a 44px target with gated feedback', () => {
+    const card = style.match(/\.fx-card\{[^}]*\}/)![0];
+    expect(card).toContain('position:relative');
+    expect(card).toContain('min-height:44px');
+
+    const overlay = style.match(/\.fx-card-open::before\{[^}]*\}/)![0];
+    expect(overlay).toContain('inset:0');
+    expect(style).toMatch(
+      /\.fx-card-open:focus-visible::before\{[^}]*outline:2px solid var\(--fx-focus\)/,
+    );
+    expect(style).toMatch(/@media \(hover:hover\)\{[\s\S]*?\.fx-card:hover\{/);
+    expect(style).toContain('.fx-card:active{ transform:translateY(1px); }');
+    expect(style).toMatch(
+      /@media \(prefers-reduced-motion: reduce\)\{[\s\S]*?\.fx-card, \.fx-dialog-close, \.fx-dialog-nav-btn\{ transition:none; \}/,
+    );
+  });
+
+  it('uses a native dialog with an accessible name and controls', () => {
+    const dialog = source.match(/<dialog[\s\S]*?<\/dialog>/)![0];
+    expect(dialog).toContain('class="fx-dialog"');
+    expect(dialog).toContain('aria-labelledby="fx-dialog-title"');
+    expect(dialog).toContain('id="fx-dialog-title"');
+    expect(dialog).toContain('class="fx-dialog-panel"');
+    expect(dialog).toContain('aria-label="Close feat details"');
+    expect(dialog).toContain('data-fx-close');
+    expect(dialog).toContain('aria-label="Previous feat"');
+    expect(dialog).toContain('aria-label="Next feat"');
+    expect(dialog).toContain('fx-dialog-status sr-only');
+    expect(dialog).toContain('role="status" aria-live="polite"');
+  });
+
+  it('themes the modal with the existing fx tokens and scrolls only its body', () => {
+    const dialogRule = style.match(/\.fx-dialog\{[^}]*\}/)![0];
+    expect(dialogRule).toContain('padding:0');
+    expect(dialogRule).toContain('background:transparent');
+    expect(dialogRule).toContain('width:min(42rem, calc(100vw - 1.5rem))');
+
+    const panel = style.match(/\.fx-dialog-panel\{[^}]*\}/)![0];
+    expect(panel).toContain('background: var(--fx-page)');
+    expect(panel).toContain('border:1px solid var(--fx-rule-strong)');
+    expect(panel).toContain('flex-direction:column');
+    expect(panel).toContain('overflow:hidden');
+
+    const head = style.match(/\.fx-dialog-head\{[^}]*\}/)![0];
+    expect(head).toContain('flex:0 0 auto');
+    expect(style.match(/\.fx-dialog-body\{[^}]*\}/)![0]).toContain('overflow-y:auto');
+    const foot = style.match(/\.fx-dialog-foot\{[^}]*\}/)![0];
+    expect(foot).toContain('flex:0 0 auto');
+
+    const close = style.match(/\.fx-dialog-close\{[^}]*\}/)![0];
+    expect(close).toContain('width:44px');
+    expect(close).toContain('height:44px');
+    const nav = style.match(/\.fx-dialog-nav-btn\{[^}]*\}/)![0];
+    expect(nav).toContain('min-width:44px');
+    expect(nav).toContain('min-height:44px');
+
+    expect(style.match(/\.fx-table-wrap\{[^}]*\}/)![0]).toContain('overflow-x:auto');
+    expect(style).toContain('overflow-wrap:anywhere');
+    expect(style).toMatch(/\.fx-dialog::backdrop\{[^}]*var\(--color-bark-black\)/);
+  });
+});
+
 describe('FeatExplorer count and tier key', () => {
-  // Two live regions on one component is an accessibility defect: a screen
-  // reader announces the count twice on every filter change. The head's line is
-  // the one that survived, and it says the same thing in one place - the count
-  // and the size of the collection - rather than being split with a bar.
-  it('announces the count from exactly one live region', () => {
+  // Two live regions on one component, and they never announce at the same
+  // moment: the head's count line changes when filters change, and the modal's
+  // sr-only status changes when the dialog opens or Prev/Next moves through a
+  // fixed filtered list. Opening the dialog does not change the filter count,
+  // and navigating does not change the count. So a reader hears one fact per
+  // action rather than the same update twice.
+  it('separates the filter count and modal navigation into two live regions', () => {
     // Comments are stripped first: this file explains the two-live-region
     // defect it forbids, and the explanation must not trip its own assertion.
     const markup = source.replace(/<!--[\s\S]*?-->/g, '');
-    expect([...markup.matchAll(/aria-live=/g)]).toHaveLength(1);
-    expect([...markup.matchAll(/role="status"/g)]).toHaveLength(1);
+    expect([...markup.matchAll(/aria-live="polite"/g)]).toHaveLength(2);
+    expect([...markup.matchAll(/role="status"/g)]).toHaveLength(2);
+    expect(markup).toContain('class="fx-countline" role="status" aria-live="polite"');
+    expect(markup).toContain('class="fx-dialog-status sr-only" role="status" aria-live="polite"');
     expect(markup).not.toContain('feats found');
   });
 

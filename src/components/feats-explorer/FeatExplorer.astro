@@ -9,18 +9,22 @@ import { LEVEL_BUCKETS, UNATTRIBUTED_BOOK } from './feat-filter';
 >
   <div class="fx-title">
     <h2 class="fx-page-title">Feat Codex</h2>
-    <!-- The one live region on the component. It was two: this line and the
-         "N feats found" line on the bar below, both role="status"
-         aria-live="polite", so a screen reader announced the count twice on
-         every keystroke. The bar's copy is gone and the count is stated here
-         once, in the head where the collection's size belongs.
+    <!-- The count's live region. The component has two since #536: this line
+         and the dialog's own sr-only status line. They never announce the same
+         action - this one changes on a filter edit, the modal one changes on
+         open or Prev/Next - so a reader hears one fact per action instead of
+         two copies of it. Before #387 both this line and the "N feats found"
+         line on the bar below were role="status" aria-live="polite", so the
+         count was announced twice on every keystroke. The bar's copy is gone
+         and the count is stated here once, in the head where the collection's
+         size belongs.
 
          Gated on `datasetState` since #387: the dataset now arrives as its own
          chunk, and until it does `0 of 0 feats` is a lie rather than an empty
          sheet. x-cloak too, so a reader without JavaScript gets the heading and
          the key and no invented count. The loading line below is deliberately
          not a live region - it resolves into this one within a moment, and
-         announcing "fetching" and then "219 of 219" is two announcements where
+         announcing "fetching" and then "248 of 248" is two announcements where
          one is enough. -->
     <p class="fx-countline" role="status" aria-live="polite" x-cloak x-show="datasetState === 'ready'">
       <span x-text="filteredFeats.length"></span> of <span x-text="feats.length"></span> feats on this sheet
@@ -144,7 +148,20 @@ import { LEVEL_BUCKETS, UNATTRIBUTED_BOOK } from './feat-filter';
     <template x-for="feat in filteredFeats" :key="feat.name">
       <article class="fx-card" :data-tier="tierKey(feat.level)">
         <div class="fx-head">
-          <h3 class="fx-name" x-text="feat.name"></h3>
+          <!-- The card is the activation target, but the button is a real
+               button inside the heading rather than a button wrapping the
+               card's block content. Its pseudo-element stretches the hit area
+               and focus ring across the whole article; no interactive
+               element is nested inside another. -->
+          <h3 class="fx-name">
+            <button
+              type="button"
+              class="fx-card-open"
+              aria-haspopup="dialog"
+              @click="openFeat(feat, $el)"
+              x-text="feat.name"
+            ></button>
+          </h3>
           <span class="fx-seal" :data-tier="tierKey(feat.level)" x-text="tierMono(tierKey(feat.level))" aria-hidden="true"></span>
         </div>
         <!-- The prerequisite is its own line under the name, not a fifth column.
@@ -175,6 +192,85 @@ import { LEVEL_BUCKETS, UNATTRIBUTED_BOOK } from './feat-filter';
       </article>
     </template>
   </div>
+
+  <!-- The feat detail modal. Native <dialog> supplies role="dialog", modal
+       semantics, the backdrop and focus containment; only clicks whose target
+       is the dialog itself close it, so the padded inner panel is the surface
+       and the dialog element is the backdrop. -->
+  <dialog
+    class="fx-dialog"
+    aria-labelledby="fx-dialog-title"
+    @click="onDialogClick($event)"
+    @close="handleDialogClose()"
+    @cancel.prevent="closeFeat()"
+    @keydown.escape="closeFeat()"
+  >
+    <div class="fx-dialog-panel">
+      <header class="fx-dialog-head">
+        <div class="fx-dialog-heading">
+          <div class="fx-dialog-kicker">
+            <span class="fx-seal" :data-tier="selectedFeat ? tierKey(selectedFeat.level) : 'general'" x-text="selectedFeat ? tierMono(tierKey(selectedFeat.level)) : ''" aria-hidden="true"></span>
+            <span class="fx-dialog-tier" x-text="selectedFeat ? tierName(selectedFeat.level) : ''"></span>
+            <span aria-hidden="true">&middot;</span>
+            <span class="fx-dialog-level" x-text="selectedFeat ? 'Level ' + selectedFeat.level : ''"></span>
+            <span aria-hidden="true">&middot;</span>
+            <span class="fx-dialog-book" x-text="selectedFeat ? bookLabel(selectedFeat) : ''"></span>
+          </div>
+          <h2 class="fx-dialog-title" id="fx-dialog-title" x-text="selectedFeat ? selectedFeat.name : ''"></h2>
+        </div>
+        <button
+          type="button"
+          class="fx-dialog-close min-h-11 text-base sm:text-sm"
+          data-fx-close
+          aria-label="Close feat details"
+          @click="closeFeat()"
+        >
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" /></svg>
+        </button>
+      </header>
+
+      <div class="fx-dialog-body">
+        <template x-if="selectedFeat && selectedFeat.prerequisite">
+          <p class="fx-dialog-prereq fx-prereq"><span class="fx-prereq-k">Requires</span> <span x-text="selectedFeat.prerequisite"></span></p>
+        </template>
+        <template x-if="selectedFeat && selectedFeat.abilityIncrease && selectedFeat.abilityIncrease.length > 0">
+          <div class="fx-abil">
+            <template x-for="ability in selectedFeat.abilityIncrease" :key="ability">
+              <span class="fx-chip" x-text="ability"></span>
+            </template>
+          </div>
+        </template>
+        <template x-if="selectedFeat && (!selectedFeat.abilityIncrease || selectedFeat.abilityIncrease.length === 0)">
+          <div class="fx-abil"><span class="fx-none">No ability increase</span></div>
+        </template>
+        <template x-if="selectedFeat && featIntro(selectedFeat)">
+          <p class="fx-dialog-intro" x-text="featIntro(selectedFeat)"></p>
+        </template>
+        <div class="fx-dialog-content" x-html="selectedFeat ? selectedFeat.contentHtml : ''"></div>
+      </div>
+
+      <footer class="fx-dialog-foot">
+        <div class="fx-dialog-nav">
+          <button
+            type="button"
+            class="fx-dialog-nav-btn fx-dialog-prev min-h-11 text-base sm:text-sm"
+            aria-label="Previous feat"
+            :disabled="selectedIndex === null || selectedIndex === 0"
+            @click="prevFeat()"
+          >Prev</button>
+          <span class="fx-dialog-position" x-text="dialogPosition()"></span>
+          <button
+            type="button"
+            class="fx-dialog-nav-btn fx-dialog-next min-h-11 text-base sm:text-sm"
+            aria-label="Next feat"
+            :disabled="selectedIndex === null || selectedIndex === navigationFeats.length - 1"
+            @click="nextFeat()"
+          >Next</button>
+        </div>
+        <p class="fx-dialog-status sr-only" role="status" aria-live="polite" x-text="announcement"></p>
+      </footer>
+    </div>
+  </dialog>
 
   <!-- Two readings of `filteredFeats.length === 0`, and they must not share a
        sentence. The list is full the moment the page paints when the filters
@@ -269,7 +365,7 @@ import { LEVEL_BUCKETS, UNATTRIBUTED_BOOK } from './feat-filter';
        This surface is not a themed copy of the Ledger Panel, which is what it
        used to be: it *is* the Ledger Panel's material, with the same surface,
        edge, radius, shadow, cap and head rule, and the only thing that
-       distinguishes it is that it holds 219 entries instead of six ability
+       distinguishes it is that it holds 248 entries instead of six ability
        lines. The page is therefore the panel's own Bark 100 and the card is the
        panel's own Bark 200, one step off it - the panel's own `--pb-surface`
        and `--pb-raised`. */
@@ -408,20 +504,24 @@ import { LEVEL_BUCKETS, UNATTRIBUTED_BOOK } from './feat-filter';
   .fx-grid{ display:grid; grid-template-columns:repeat(auto-fill, minmax(min(100%, 17rem), 1fr)); gap:.875rem; }
   /* The card edge is the panel's full Gold Rule, not its 42% hairline. At the
      hairline the fill step alone is about 1.06:1 in light - Bark 200 on Bark 100
-     - so 219 cards were held entirely by a faint outline and read as one wash
+     - so 248 cards were held entirely by a faint outline and read as one wash
      rather than as entries. The user chose the stronger edge. It is still one
      1px step, so the 2px head rule and the 3px cap above it remain the only
-     things on the surface that are structural, and 219 borders never out-shout
+     things on the surface that are structural, and 248 borders never out-shout
      two bars. */
-  .fx-card{ display:flex; flex-direction:column; gap:.625rem; padding:.875rem .9375rem; background: var(--fx-card); border:1px solid var(--fx-rule-strong); border-radius:6px; box-shadow: 0 1px 2px 0 rgb(0 0 0 / 0.04); }
+  .fx-card{ position:relative; display:flex; flex-direction:column; gap:.625rem; min-height:44px; padding:.875rem .9375rem; background: var(--fx-card); border:1px solid var(--fx-rule-strong); border-radius:6px; box-shadow: 0 1px 2px 0 rgb(0 0 0 / 0.04); transition: background 150ms ease-out, border-color 150ms ease-out, transform 90ms ease-out; }
   :root[data-theme="dark"] .fx-card{ box-shadow: none; }
   .fx-head{ display:flex; align-items:flex-start; justify-content:space-between; gap:.625rem; }
+  .fx-card-open{ display:inline; padding:0; border:0; background:none; color:inherit; font:inherit; letter-spacing:inherit; text-align:left; cursor:pointer; }
+  .fx-card-open::before{ content:''; position:absolute; inset:0; border-radius:6px; }
+  [data-fx] .fx-card-open:focus-visible{ outline:none; }
+  .fx-card-open:focus-visible::before{ outline:2px solid var(--fx-focus); outline-offset:2px; border-radius:6px; }
   /* The name is the card's ink, not the theme's heading accent, and it is set
      with the same element-qualified selector - see the note on the head title
      for the rule it has to out-specify. Left to inherit, an h3 takes the leaked
      Gold in dark, and Gold on Bark 700 at 15px is 3.64:1, under AA. The card's
      colour marker is the seal; the Rarity Rule does not want a second one on
-     every one of 219 names. */
+     every one of 248 names. */
   [data-fx] .fx-card h3.fx-name{ font-size:.9375rem; line-height:1.3; color: var(--fx-ink); overflow-wrap:anywhere; }
   /* The wax-seal tier medallion, and the same mark at key size in the legend
      above. One class, two sizes: the legend cannot drift from the seals
@@ -439,6 +539,53 @@ import { LEVEL_BUCKETS, UNATTRIBUTED_BOOK } from './feat-filter';
   .fx-foot{ margin-top:auto; padding-top:.5rem; border-top:1px solid var(--fx-rule); display:flex; flex-wrap:wrap; align-items:baseline; gap:.375rem; font-family: var(--sl-font-table); font-size:.625rem; letter-spacing:.04em; text-transform:uppercase; color: var(--fx-ink-soft); }
   .fx-tier{ font-weight:700; color: var(--fx-ink); }
   .fx-book{ overflow-wrap:anywhere; }
+
+  /* ---------------- feat details dialog ---------------- */
+  .fx-dialog{ width:min(42rem, calc(100vw - 1.5rem)); max-width:calc(100vw - 1.5rem); max-height:calc(100dvh - 1.5rem); margin:auto; padding:0; border:0; border-radius:8px; background:transparent; color: var(--fx-ink); font-family: var(--sl-font); }
+  .fx-dialog::backdrop{ background: color-mix(in srgb, var(--color-bark-black) 62%, transparent); }
+  .fx-dialog-panel{ position:relative; display:flex; flex-direction:column; max-height:calc(100dvh - 1.5rem); background: var(--fx-page); color: var(--fx-ink); border:1px solid var(--fx-rule-strong); border-radius:8px; box-shadow: 0 4px 6px -1px rgb(0 0 0 / 0.1), 0 2px 4px -2px rgb(0 0 0 / 0.1); overflow:hidden; }
+  :root[data-theme="dark"] .fx-dialog-panel{ box-shadow: none; }
+  .fx-dialog-panel::before{ content:''; position:absolute; inset-inline:-1px; top:-1px; height:3px; border-radius:8px 8px 0 0; background: var(--fx-heading); }
+  .fx-dialog-head{ flex:0 0 auto; display:flex; align-items:flex-start; justify-content:space-between; gap:1rem; padding:1.25rem 1.25rem .875rem; border-bottom:2px solid var(--fx-rule-strong); }
+  .fx-dialog-heading{ min-width:0; }
+  .fx-dialog-kicker{ display:flex; flex-wrap:wrap; align-items:center; gap:.375rem; margin-bottom:.5rem; font-family: var(--sl-font-table); font-size:.6875rem; letter-spacing:.04em; text-transform:uppercase; color: var(--fx-ink-soft); }
+  .fx-dialog-kicker .fx-seal{ --fx-seal-size:1.5rem; font-size:.5rem; }
+  .fx-dialog-level, .fx-dialog-tier{ color: var(--fx-ink); font-weight:700; }
+  .fx-dialog-book{ overflow-wrap:anywhere; }
+  [data-fx] .fx-dialog[open] h2.fx-dialog-title{ margin:0; font-size:1.25rem; line-height:1.25; color: var(--fx-heading); overflow-wrap:anywhere; }
+  .fx-dialog-close{ flex:0 0 auto; display:inline-flex; align-items:center; justify-content:center; width:44px; height:44px; min-width:44px; border:1px solid transparent; border-radius:8px; background:transparent; color: var(--fx-ink-soft); cursor:pointer; transition: color 150ms ease-out, background 150ms ease-out, transform 90ms ease-out; }
+  .fx-dialog-close svg{ width:20px; height:20px; }
+  .fx-dialog-body{ flex:1 1 auto; min-height:0; overflow-y:auto; overscroll-behavior:contain; padding:1rem 1.25rem; }
+  [data-fx] .fx-dialog-body > * + *{ margin-top:.75rem; }
+  .fx-dialog-intro{ font-size:.9375rem; line-height:1.5; color: var(--fx-ink); }
+  .fx-dialog-content{ min-width:0; font-size:.9375rem; line-height:1.55; color: var(--fx-ink); overflow-wrap:anywhere; }
+  [data-fx] .fx-dialog-content > * + *{ margin-top:.75rem; }
+  [data-fx] .fx-dialog-content p, [data-fx] .fx-dialog-content ul{ margin:0; }
+  .fx-dialog-content ul{ padding-left:1.25rem; display:flex; flex-direction:column; gap:.35rem; }
+  .fx-dialog-content li > ul{ margin-top:.35rem; }
+  .fx-dialog-content strong{ font-weight:700; }
+  .fx-dialog-content code{ padding:.1rem .25rem; border-radius:4px; background: var(--fx-sunk); font-family: var(--sl-font-table); font-size:.875em; overflow-wrap:anywhere; }
+  [data-fx] .fx-dialog[open] .fx-dialog-content h4{ margin:1rem 0 0; font-family: var(--sl-font-heading); font-size:1rem; color: var(--fx-heading); }
+  .fx-table-wrap{ max-width:100%; overflow-x:auto; }
+  .fx-dialog-content table{ width:100%; border-collapse:collapse; font-family: var(--sl-font-table); font-size:.8125rem; }
+  .fx-dialog-content th, .fx-dialog-content td{ padding:.375rem .5rem; border:1px solid var(--fx-rule); text-align:left; vertical-align:top; overflow-wrap:anywhere; }
+  .fx-dialog-content th{ color: var(--fx-ink); font-weight:700; background: var(--fx-sunk); }
+  .fx-dialog-foot{ flex:0 0 auto; display:flex; flex-direction:column; gap:.5rem; padding:.875rem 1.25rem; border-top:1px solid var(--fx-rule); background: var(--fx-card); }
+  .fx-dialog-nav{ display:flex; align-items:center; justify-content:space-between; gap:.75rem; }
+  .fx-dialog-position{ font-family: var(--sl-font-table); font-size:.75rem; letter-spacing:.04em; text-transform:uppercase; color: var(--fx-ink-soft); font-variant-numeric:tabular-nums; white-space:nowrap; }
+  .fx-dialog-nav-btn{ display:inline-flex; align-items:center; justify-content:center; min-width:44px; min-height:44px; padding:0 .875rem; border:1px solid var(--fx-rule-strong); border-radius:8px; background: var(--fx-page); color: var(--fx-ink); font-family: var(--sl-font); font-weight:600; cursor:pointer; transition: background 150ms ease-out, color 150ms ease-out, transform 90ms ease-out; }
+  .fx-dialog-nav-btn:disabled{ opacity:.55; cursor:not-allowed; }
+  @media (hover:hover){
+    .fx-card:hover{ background: var(--fx-field); }
+    .fx-dialog-close:hover{ color: var(--fx-ink); background: var(--fx-sunk); }
+    .fx-dialog-nav-btn:not(:disabled):hover{ background: var(--fx-field); }
+  }
+  .fx-card:active{ transform:translateY(1px); }
+  .fx-dialog-close:active, .fx-dialog-nav-btn:not(:disabled):active{ transform:translateY(1px); }
+  @media (prefers-reduced-motion: reduce){
+    .fx-card, .fx-dialog-close, .fx-dialog-nav-btn{ transition:none; }
+  }
+
   /* Symmetric at every width, and for the same reason: there is nothing on the
      edge to clear. The narrow band is tighter because a 320px panel cannot
      spend 28px on both sides, not because one of them was carrying a ribbon. */

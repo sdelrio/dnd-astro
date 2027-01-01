@@ -12,12 +12,40 @@ import {
 import { BOOKS, FEATS } from './feat-data';
 
 const feats: Feat[] = [
-  { name: 'Alert', level: 0, book: 'phb' },
-  { name: 'Lucky', level: 0, book: 'phb', abilityIncrease: [] },
-  { name: 'Active Alchemy', level: 4, book: 'echh', abilityIncrease: ['Wisdom', 'Intelligence'] },
-  { name: 'Mage Slayer', level: 4, book: 'phb', abilityIncrease: ['Strength'] },
-  { name: 'Epic Boon of Combat Prowess', level: 19, book: 'phb' },
-  { name: 'Boon of True Soul', level: 21, book: 'hof' },
+  { name: 'Alert', level: 0, book: 'phb', contentHtml: '<p>Alert.</p>' },
+  {
+    name: 'Lucky',
+    level: 0,
+    book: 'phb',
+    abilityIncrease: [],
+    contentHtml: '<p>Lucky.</p>',
+  },
+  {
+    name: 'Active Alchemy',
+    level: 4,
+    book: 'echh',
+    abilityIncrease: ['Wisdom', 'Intelligence'],
+    contentHtml: '<p>Active Alchemy.</p>',
+  },
+  {
+    name: 'Mage Slayer',
+    level: 4,
+    book: 'phb',
+    abilityIncrease: ['Strength'],
+    contentHtml: '<p>Mage Slayer.</p>',
+  },
+  {
+    name: 'Epic Boon of Combat Prowess',
+    level: 19,
+    book: 'phb',
+    contentHtml: '<p>Epic Boon of Combat Prowess.</p>',
+  },
+  {
+    name: 'Boon of True Soul',
+    level: 21,
+    book: 'hof',
+    contentHtml: '<p>Boon of True Soul.</p>',
+  },
 ];
 
 const noFilters: FeatFilterState = {
