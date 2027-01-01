@@ -1,6 +1,6 @@
 {
   "schemaVersion": 2,
-  "generatedAt": "2026-09-27T00:00:00Z",
+  "generatedAt": "2027-01-01T15:51:23.005Z",
   "title": "Design System: D&D Companion",
   "extensions": {
     "colorMeta": {
@@ -19,6 +19,36 @@
           "#fccf97"
         ]
       },
+      "sap-low": {
+        "role": "primary",
+        "displayName": "Sap Low (deep olive)",
+        "canonical": "#293400",
+        "tonalRamp": [
+          "#080e00",
+          "#1d2600",
+          "#293400",
+          "#4f5b32",
+          "#6c7751",
+          "#99a383",
+          "#c9d2b7",
+          "#ebf2dc"
+        ]
+      },
+      "sap-light": {
+        "role": "primary",
+        "displayName": "Sap Light (chlorophyll)",
+        "canonical": "#d1dfa5",
+        "tonalRamp": [
+          "#0a0d02",
+          "#202411",
+          "#383e25",
+          "#52593b",
+          "#6e7652",
+          "#9aa577",
+          "#d1dfa5",
+          "#e9f6bf"
+        ]
+      },
       "sage": {
         "role": "primary",
         "displayName": "Sage",
@@ -32,6 +62,36 @@
           "#8b9188",
           "#b9c0b6",
           "#dfe3dc"
+        ]
+      },
+      "sage-deep": {
+        "role": "secondary",
+        "displayName": "Sage Deep",
+        "canonical": "#394036",
+        "tonalRamp": [
+          "#080d07",
+          "#1e241b",
+          "#394036",
+          "#51584e",
+          "#6d746b",
+          "#9ba098",
+          "#cbcfc9",
+          "#ecf0ea"
+        ]
+      },
+      "sage-light": {
+        "role": "secondary",
+        "displayName": "Sage Light",
+        "canonical": "#b9c0b6",
+        "tonalRamp": [
+          "#0a0c09",
+          "#20231f",
+          "#383c37",
+          "#535751",
+          "#6e736c",
+          "#9aa198",
+          "#b9c0b6",
+          "#eaf1e8"
         ]
       },
       "oxblood": {
@@ -94,21 +154,6 @@
           "#dccba8"
         ]
       },
-      "surface-white": {
-        "role": "neutral",
-        "displayName": "Surface White",
-        "canonical": "#ffffff",
-        "tonalRamp": [
-          "#1b1716",
-          "#2e2421",
-          "#3f3632",
-          "#605552",
-          "#948985",
-          "#c7c0be",
-          "#f1eceb",
-          "#ffffff"
-        ]
-      },
       "parchment": {
         "role": "neutral",
         "displayName": "Parchment",
@@ -139,10 +184,10 @@
           "#e6d8bb"
         ]
       },
-      "bark-700": {
+      "surface-white": {
         "role": "neutral",
-        "displayName": "Bark Dark",
-        "canonical": "#3f3632",
+        "displayName": "Surface White",
+        "canonical": "#ffffff",
         "tonalRamp": [
           "#1b1716",
           "#2e2421",
@@ -151,22 +196,7 @@
           "#948985",
           "#c7c0be",
           "#f1eceb",
-          "#f8f6f5"
-        ]
-      },
-      "bark-650": {
-        "role": "neutral",
-        "displayName": "Bark 650 Hairline",
-        "canonical": "#4a403a",
-        "tonalRamp": [
-          "#201b18",
-          "#2e2421",
-          "#3f3632",
-          "#4a403a",
-          "#6b5e56",
-          "#948985",
-          "#c7c0be",
-          "#f1eceb"
+          "#ffffff"
         ]
       },
       "bark-black": {
@@ -194,6 +224,36 @@
           "#3f3632",
           "#4a403a",
           "#605552",
+          "#948985",
+          "#c7c0be",
+          "#f1eceb"
+        ]
+      },
+      "bark-700": {
+        "role": "neutral",
+        "displayName": "Bark Dark",
+        "canonical": "#3f3632",
+        "tonalRamp": [
+          "#1b1716",
+          "#2e2421",
+          "#3f3632",
+          "#605552",
+          "#948985",
+          "#c7c0be",
+          "#f1eceb",
+          "#f8f6f5"
+        ]
+      },
+      "bark-650": {
+        "role": "neutral",
+        "displayName": "Bark 650 Hairline",
+        "canonical": "#4a403a",
+        "tonalRamp": [
+          "#201b18",
+          "#2e2421",
+          "#3f3632",
+          "#4a403a",
+          "#6b5e56",
           "#948985",
           "#c7c0be",
           "#f1eceb"
@@ -227,6 +287,21 @@
           "#b5aca6",
           "#dcd6d1",
           "#f1eceb"
+        ]
+      },
+      "bark-500-lift": {
+        "role": "neutral",
+        "displayName": "Bark 500, lifted",
+        "canonical": "#9a908c",
+        "tonalRamp": [
+          "#0e0a09",
+          "#25201e",
+          "#3f3937",
+          "#5b5351",
+          "#786f6c",
+          "#9a908c",
+          "#d4ccc8",
+          "#f5ece9"
         ]
       },
       "bark-400": {
@@ -274,6 +349,21 @@
           "#f8f6f5"
         ]
       },
+      "moss-800": {
+        "role": "secondary",
+        "displayName": "Moss 800",
+        "canonical": "#363b17",
+        "tonalRamp": [
+          "#1c1f0b",
+          "#282c10",
+          "#363b17",
+          "#404521",
+          "#5f682c",
+          "#8a974e",
+          "#b7c489",
+          "#e8ede1"
+        ]
+      },
       "moss-700": {
         "role": "secondary",
         "displayName": "Moss",
@@ -287,66 +377,6 @@
           "#8a974e",
           "#b7c489",
           "#e8ede1"
-        ]
-      },
-      "sap-low": {
-        "role": "primary",
-        "displayName": "Sap Low (deep olive)",
-        "canonical": "#293400",
-        "tonalRamp": [
-          "#080e00",
-          "#1d2600",
-          "#293400",
-          "#4f5b32",
-          "#6c7751",
-          "#99a383",
-          "#c9d2b7",
-          "#ebf2dc"
-        ]
-      },
-      "sap-light": {
-        "role": "primary",
-        "displayName": "Sap Light (chlorophyll)",
-        "canonical": "#d1dfa5",
-        "tonalRamp": [
-          "#0a0d02",
-          "#202411",
-          "#383e25",
-          "#52593b",
-          "#6e7652",
-          "#9aa577",
-          "#d1dfa5",
-          "#e9f6bf"
-        ]
-      },
-      "sage-deep": {
-        "role": "secondary",
-        "displayName": "Sage Deep",
-        "canonical": "#394036",
-        "tonalRamp": [
-          "#080d07",
-          "#1e241b",
-          "#394036",
-          "#51584e",
-          "#6d746b",
-          "#9ba098",
-          "#cbcfc9",
-          "#ecf0ea"
-        ]
-      },
-      "sage-light": {
-        "role": "secondary",
-        "displayName": "Sage Light",
-        "canonical": "#b9c0b6",
-        "tonalRamp": [
-          "#0a0c09",
-          "#20231f",
-          "#383c37",
-          "#535751",
-          "#6e736c",
-          "#9aa198",
-          "#b9c0b6",
-          "#eaf1e8"
         ]
       },
       "moss-100": {
@@ -364,69 +394,148 @@
           "#e8ede1"
         ]
       },
-      "moss-800": {
+      "stripe-odd-a": {
         "role": "secondary",
-        "displayName": "Moss 800",
-        "canonical": "#363b17",
+        "displayName": "Odd Row Stripe A",
+        "canonical": "#dfe4d1",
         "tonalRamp": [
-          "#1c1f0b",
-          "#282c10",
-          "#363b17",
-          "#404521",
-          "#5f682c",
-          "#8a974e",
-          "#b7c489",
-          "#e8ede1"
+          "#1e2113",
+          "#363a2b",
+          "#515545",
+          "#6d7160",
+          "#8a8f7d",
+          "#a9ad9b",
+          "#c8cdbb",
+          "#dfe4d1"
         ]
       },
-      "bark-500-lift": {
-        "role": "neutral",
-        "displayName": "Bark 500, lifted",
-        "canonical": "#9a908c",
+      "stripe-odd-b": {
+        "role": "secondary",
+        "displayName": "Odd Row Stripe B",
+        "canonical": "#d5dcc6",
         "tonalRamp": [
-          "#0e0a09",
-          "#25201e",
-          "#3f3937",
-          "#5b5351",
-          "#786f6c",
-          "#9a908c",
-          "#d4ccc8",
-          "#f5ece9"
+          "#1d2211",
+          "#353b29",
+          "#505543",
+          "#6c725e",
+          "#898f7b",
+          "#a7ae99",
+          "#c7ceb8",
+          "#d5dcc6"
+        ]
+      },
+      "aside-caution-fill": {
+        "role": "tertiary",
+        "displayName": "Caution Fill",
+        "canonical": "#faf0dc",
+        "tonalRamp": [
+          "#261e0f",
+          "#3f3727",
+          "#5a5241",
+          "#766e5c",
+          "#948b79",
+          "#b3aa97",
+          "#d3c9b6",
+          "#faf0dc"
+        ]
+      },
+      "aside-caution-fill-dark": {
+        "role": "tertiary",
+        "displayName": "Caution Fill Dark",
+        "canonical": "#46331d",
+        "tonalRamp": [
+          "#2d1b05",
+          "#46331d",
+          "#634e38",
+          "#806a53",
+          "#9e886f",
+          "#bea68d",
+          "#dec6ac",
+          "#fce3c9"
+        ]
+      },
+      "aside-danger-fill": {
+        "role": "tertiary",
+        "displayName": "Danger Fill",
+        "canonical": "#f7ebe6",
+        "tonalRamp": [
+          "#251d1a",
+          "#3f3632",
+          "#5a504c",
+          "#776c68",
+          "#948a85",
+          "#b3a8a3",
+          "#d3c8c3",
+          "#f7ebe6"
+        ]
+      },
+      "aside-danger-fill-dark": {
+        "role": "tertiary",
+        "displayName": "Danger Fill Dark",
+        "canonical": "#3d1f18",
+        "tonalRamp": [
+          "#33160f",
+          "#3d1f18",
+          "#6b4941",
+          "#89655c",
+          "#a88279",
+          "#c8a097",
+          "#e8c0b6",
+          "#ffe0d8"
+        ]
+      },
+      "gold-deep": {
+        "role": "tertiary",
+        "displayName": "Gold Deep",
+        "canonical": "#b06f00",
+        "tonalRamp": [
+          "#2e1a01",
+          "#503000",
+          "#734803",
+          "#996107",
+          "#b06f00",
+          "#df9b44",
+          "#ffbc6b",
+          "#ffe3c4"
         ]
       }
     },
     "typographyMeta": {
       "display": {
         "displayName": "Display",
-        "purpose": "Section headings (h2) and card titles; inscriptional capitals only."
+        "purpose": "Section headings (h2), 1.75rem Cinzel 500, underlined with a 2px Gold Rule in light and Gold Rule Dark in dark."
       },
       "headline": {
         "displayName": "Headline",
-        "purpose": "Subsection headings (h3), shipped lighter than Starlight's default at weight 500."
+        "purpose": "Subsection headings (h3), 1.5rem Cinzel 500; deliberately lighter in weight than Starlight's default."
       },
       "title": {
         "displayName": "Title",
-        "purpose": "h4 and component names; regular weight to keep density calm."
+        "purpose": "h4 and component titles, 1.25rem Cinzel 400; regular weight so density stays calm."
       },
       "body": {
         "displayName": "Body",
-        "purpose": "Rules prose, max 55rem at wide viewports."
+        "purpose": "Rules prose in Bookinsanity at 1rem/1.75, max content width 55rem from 72rem up."
       },
       "table": {
         "displayName": "Table",
-        "purpose": "Markdown tables and statblock tables; ScalySans."
+        "purpose": "Markdown tables, statblock tables and framed blockquotes in ScalySans at 1rem."
       },
       "card-heading": {
         "displayName": "Card Heading",
-        "purpose": "The character name in Cinzel - the largest type on a Card and the only display-face use inside a component."
+        "purpose": "The character name in Cinzel, 1.35rem/600; the only display-face use inside a component, single-line with an ellipsis when it does not fit."
       },
       "card-meta": {
         "displayName": "Card Meta",
-        "purpose": "Race, class and subclass in uppercase ScalySans, tracked out beneath the Cinzel name."
+        "purpose": "Race, class and subclass in uppercase ScalySans 0.8125rem, 0.04em tracked; single-line with an ellipsis beneath the Cinzel name."
+      },
+      "label": {
+        "displayName": "Label",
+        "purpose": "Uppercase 0.75rem Bookinsanity 500 micro-labels above stat values in the documentation layer; 0.05em tracked."
       },
       "micro-label": {
         "displayName": "Micro Label",
-        "purpose": "9px uppercase stat label (Hit Points); the smallest step in the system."
+        "purpose": "The 9px uppercase card-scale label (Hit Points), ScalySans 600 at 0.08em; the smallest step in the system and shipped as the micro-label utility."
       },
       "micro-value": {
         "displayName": "Micro Value",
@@ -434,15 +543,11 @@
       },
       "pill": {
         "displayName": "Pill",
-        "purpose": "11px uppercase tag and role-chip text, shared by the card heading and the party filters."
-      },
-      "label": {
-        "displayName": "Label",
-        "purpose": "Uppercase micro-labels above stat values."
+        "purpose": "11px uppercase tag and role-chip text in ScalySans 500, 0.04em tracked; shared by the card heading and party filters."
       },
       "metric": {
         "displayName": "Metric",
-        "purpose": "Numeric values in stat tiles; monospaced when read as data."
+        "purpose": "Numeric values in stat tiles and metric cards; 1.125rem-1.5rem system sans 700, monospaced when read as data; the card HP value is ScalySans 1.35rem with tabular numerals."
       }
     },
     "shadows": [
@@ -458,35 +563,55 @@
       },
       {
         "name": "aside",
-        "value": "0 0.25em 1.25em -0.5em rgba(0,0,0,0.5)",
-        "purpose": "Advisory callout ribbon; transitions over 400ms ease-in-out."
+        "value": "0 0.25em 1.25em -0.5em rgba(0, 0, 0, 0.5)",
+        "purpose": "Advisory callout ribbon and framed blockquote, transitioning over 400ms ease-in-out. The documentation layer carries one ambient shadow rather than a second tinted glow."
       }
     ],
     "motion": [
       {
-        "name": "ease-standard",
-        "value": "cubic-bezier(0.4, 0, 0.2, 1)",
-        "purpose": "Default easing for color and shadow state transitions."
+        "name": "ease-out",
+        "value": "cubic-bezier(0, 0, 0.2, 1)",
+        "purpose": "Default easing for color, background, border and shadow state transitions across buttons, chips, tabs and inputs."
       },
       {
         "name": "colors",
-        "value": "150ms cubic-bezier(0.4, 0, 0.2, 1)",
-        "purpose": "Button, chip, and input hover transitions."
+        "value": "150ms ease-out",
+        "purpose": "Button, chip, tab, input and row state transitions."
       },
       {
         "name": "shadow",
-        "value": "150ms cubic-bezier(0.4, 0, 0.2, 1)",
-        "purpose": "Card hover lift."
+        "value": "150ms ease-out",
+        "purpose": "Card hover lift and tool-panel shadow transitions; the aside and framed blockquote keep their 400ms shadow transition."
       },
       {
         "name": "aside-shadow",
         "value": "400ms ease-in-out",
-        "purpose": "Admonition callout shadow."
+        "purpose": "Admonition callout and framed blockquote ambient shadow."
+      },
+      {
+        "name": "press",
+        "value": "90ms ease-out",
+        "purpose": "Point Buy stepper press transform."
       },
       {
         "name": "dice-stagger",
         "value": "300ms roll, 150ms stagger",
-        "purpose": "Dice Roller reveals abilities one at a time."
+        "purpose": "Dice Roller reveals ability rows one at a time; one full roll takes 2700ms."
+      },
+      {
+        "name": "dice-mark-turn",
+        "value": "520ms cubic-bezier(0.22, 0.75, 0.3, 1)",
+        "purpose": "One-shot hover revolution on the Roll All Abilities die mark."
+      },
+      {
+        "name": "dice-mark-spin",
+        "value": "700ms linear infinite",
+        "purpose": "Continuous die spin while Roll All Abilities is in flight."
+      },
+      {
+        "name": "dice-pulse",
+        "value": "900ms cubic-bezier(0.45, 0, 0.55, 1) infinite",
+        "purpose": "Row sweep indicator while an ability is rolling."
       }
     ],
     "breakpoints": [
@@ -521,6 +646,22 @@
       {
         "name": "container-@7xl",
         "value": "80rem"
+      },
+      {
+        "name": "content-max",
+        "value": "55rem"
+      },
+      {
+        "name": "tool-row-breakpoint",
+        "value": "46rem"
+      },
+      {
+        "name": "container-400",
+        "value": "400px"
+      },
+      {
+        "name": "container-620",
+        "value": "620px"
       }
     ]
   },
@@ -529,72 +670,71 @@
       "name": "Primary Button",
       "kind": "button",
       "refersTo": "button-primary",
-      "description": "The single primary action in a view. The fill is --sl-color-accent-contrast, not the accent: the label is --sl-color-text-invert, which Shoelace resolves to accent-low and not to white, so on the accent itself the pairing is 5.28:1 in dark but only 2.74:1 in light. ScalySans 0.8125rem uppercase, 44px floor, and a gilt inner rule 3px inside the slab so the action reads as a struck plate rather than a coloured rectangle.",
-      "html": "<button class=\"ds-btn-primary\">Roll All Abilities</button>",
-      "css": ".ds-btn-primary { position: relative; display: inline-flex; min-height: 2.75rem; align-items: center; justify-content: center; gap: 0.5rem; padding: 0.75rem 1.5rem; border: 0; border-radius: 8px; cursor: pointer; background: var(--sl-color-accent-contrast, #f7860f); color: var(--sl-color-text-invert); font-family: 'ScalySans', Georgia, serif; font-size: 0.8125rem; font-weight: 500; letter-spacing: 0.04em; text-transform: uppercase; transition: background-color 150ms ease-out; } .ds-btn-primary::after { content: ''; position: absolute; inset: 3px; border-radius: 5px; pointer-events: none; background: linear-gradient(var(--ds-gilt), var(--ds-gilt)); -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); -webkit-mask-composite: xor; mask-composite: exclude; padding: 1px; --ds-gilt: linear-gradient(rgb(201 173 106 / 0.4), rgb(201 173 106 / 0.4)); } .ds-btn-primary:hover { background: var(--sl-color-accent-high, #d1dfa5); } .ds-btn-primary:focus-visible { outline: 2px solid var(--sl-color-accent, #f7860f); outline-offset: 2px; } .ds-btn-primary:disabled { opacity: 0.5; cursor: not-allowed; }"
+      "description": "One primary action per view, 44px floor and 8px radius. The fill is --sl-color-accent-contrast, never the plain accent: the label --sl-color-text-invert resolves to accent-low rather than white, so the plain accent pairing reaches only 2.74:1 in light. ScalySans 13px uppercase, with a 3px-inset gilt inner rule (Gold Rule at 40%) so the action reads as a struck plate rather than a coloured rectangle. The focus ring is never the accent it outlines.",
+      "html": "<button class=\"ds-btn-primary\" type=\"button\">Roll All Abilities</button>",
+      "css": ".ds-btn-primary { position: relative; display: inline-flex; min-height: 2.75rem; align-items: center; justify-content: center; gap: 0.5rem; padding: 0.75rem 1.5rem; border: 0; border-radius: 8px; cursor: pointer; background: var(--sl-color-accent-contrast, #f7860f); color: var(--sl-color-text-invert, #293400); font-family: 'ScalySans', 'Bookinsanity', Georgia, serif; font-size: 0.8125rem; font-weight: 500; letter-spacing: 0.04em; text-transform: uppercase; transition: background-color 150ms ease-out, transform 150ms ease-out; } .ds-btn-primary::after { content: ''; position: absolute; inset: 3px; border: 1px solid color-mix(in srgb, #c9ad6a 40%, transparent); border-radius: 5px; pointer-events: none; } @media (hover: hover) { .ds-btn-primary:hover { background: var(--sl-color-accent-high, #d1dfa5); } } .ds-btn-primary:focus-visible { outline: 2px solid #1b1716; outline-offset: 2px; } .ds-btn-primary:active:not(:disabled) { transform: translateY(1px); } .ds-btn-primary:disabled { opacity: 0.5; cursor: not-allowed; }"
     },
     {
       "name": "Outline Icon Button",
       "kind": "button",
       "refersTo": "button-outline",
-      "description": "32px square accent-outlined control for increment/decrement actions.",
-      "html": "<button class=\"ds-btn-outline\" aria-label=\"Decrease Strength\">&#8722;</button>",
-      "css": ".ds-btn-outline { display: inline-flex; align-items: center; justify-content: center; width: 32px; height: 32px; background: transparent; color: var(--sl-color-accent, #f7860f); border: 1px solid var(--sl-color-accent, #f7860f); border-radius: 8px; font-size: 16px; line-height: 1; cursor: pointer; transition: background-color 150ms cubic-bezier(0.4,0,0.2,1); } .ds-btn-outline:hover { background: var(--sl-color-accent-low, #293400); } .ds-btn-outline:focus-visible { outline: 2px solid var(--sl-color-accent, #f7860f); outline-offset: 2px; } .ds-btn-outline:disabled { opacity: 0.4; cursor: not-allowed; }"
+      "description": "44px square outline control for increment, decrement and re-roll actions. Transparent fill, 8px radius, theme accent border and glyph, with the 44px target held by the box itself. Hover steps onto the raised neutral; press feedback is ungated so touch receives it; the focus ring is bark, never the accent it outlines.",
+      "html": "<button class=\"ds-btn-outline\" type=\"button\" aria-label=\"Decrease Strength\">&minus;</button>",
+      "css": ".ds-btn-outline { display: inline-flex; width: 2.75rem; height: 2.75rem; align-items: center; justify-content: center; border: 1px solid var(--sl-color-accent, #f7860f); border-radius: 8px; background: transparent; color: var(--sl-color-accent, #f7860f); font-size: 1.125rem; line-height: 1; cursor: pointer; transition: background-color 150ms ease-out, transform 90ms ease-out, color 150ms ease-out, border-color 150ms ease-out; } @media (hover: hover) { .ds-btn-outline:hover:not(:disabled) { background: var(--color-bark-200, #f1eceb); } } .ds-btn-outline:active:not(:disabled) { transform: translateY(1px); } .ds-btn-outline:focus-visible { outline: 2px solid #1b1716; outline-offset: 2px; } .ds-btn-outline:disabled { color: var(--color-bark-600, #605552); border-color: color-mix(in srgb, #c9ad6a 42%, transparent); cursor: not-allowed; }"
     },
     {
       "name": "Search Input",
       "kind": "input",
       "refersTo": "input",
-      "description": "Text and select field with a 14px medium label above. Focus is a 2px ring and border shift in --sl-color-accent, in both themes; this replaced a blue-500 ring, the last element that read as generic SaaS. 44px floor and a 16px font below sm, because iOS Safari zooms the page on a sub-16px focused input.",
+      "description": "Text and select field with a 44px floor and an 8px radius. Filter fields use the 9px uppercase micro-label; general form fields use a 14px medium label above. The font is 16px below 640px and 14px above, because iOS Safari zooms the page on a focused sub-16px input. Focus is a 2px ring and border shift in the accent, never a blue ring.",
       "html": "<label class=\"ds-field\"><span class=\"ds-field-label\">Search feats</span><input class=\"ds-input\" type=\"text\" placeholder=\"Type a feat name...\" /></label>",
-      "css": ".ds-field { display: flex; flex-direction: column; gap: 4px; font-family: ui-sans-serif, system-ui, sans-serif; } .ds-field-label { font-size: 14px; font-weight: 500; color: #c7c0be; } .ds-input { width: 100%; box-sizing: border-box; padding: 8px 16px; font-size: 14px; color: #f1eceb; background: #1b1716; border: 1px solid #3f3632; border-radius: 8px; box-shadow: 0 1px 2px 0 rgb(0 0 0 / 0.05); transition: border-color 150ms cubic-bezier(0.4,0,0.2,1), box-shadow 150ms cubic-bezier(0.4,0,0.2,1); } .ds-input::placeholder { color: #948985; } .ds-input:focus { outline: none; border-color: var(--sl-color-accent, #f7860f); box-shadow: 0 0 0 2px var(--sl-color-accent, #f7860f); }"
+      "css": ".ds-field { display: flex; flex-direction: column; gap: 4px; font-family: 'Bookinsanity', Georgia, serif; } .ds-field-label { font-family: 'ScalySans', 'Bookinsanity', Georgia, serif; font-size: 0.5625rem; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: var(--color-bark-600, #605552); } .ds-input { width: 100%; min-height: 2.75rem; box-sizing: border-box; padding: 0.5rem 0.75rem; border: 1px solid var(--color-gold-rule, #c9ad6a); border-radius: 8px; background: color-mix(in srgb, var(--color-parchment, #d4c4a8) 40%, var(--color-bark-100, #f8f6f5)); color: var(--color-ink, #2a2010); font-family: 'Bookinsanity', Georgia, serif; font-size: 16px; transition: border-color 150ms ease-out; } @media (min-width: 640px) { .ds-input { font-size: 0.875rem; } } .ds-input::placeholder { color: var(--color-bark-600, #605552); opacity: 0.85; } .ds-input:focus-visible { outline: 2px solid var(--sl-color-accent, #697066); outline-offset: 2px; border-color: var(--sl-color-accent, #697066); }"
     },
     {
       "name": "Tag / Pill",
       "kind": "chip",
       "refersTo": "tag",
-      "description": "Small rounded-full label for languages, feats, features, and powers.",
+      "description": "Outlined identity pill for languages, feats, features and powers, and the shared small-label shape. ScalySans 11px uppercase with 0.04em tracking, transparent fill, 1px Gold Rule border, fully round; in dark the text steps to Parchment and the border to Bark 650.",
       "html": "<span class=\"ds-pill\">Elvish</span>",
-      "css": ".ds-pill { display: inline-flex; align-items: center; gap: 4px; padding: 4px 10px; background: #3f3632; color: #c7c0be; border-radius: 9999px; font-family: ui-sans-serif, system-ui, sans-serif; font-size: 14px; line-height: 1.4; }"
+      "css": ".ds-pill { display: inline-flex; align-items: center; max-width: 100%; flex-wrap: wrap; padding: 2px 9px; border: 1px solid var(--color-gold-rule, #c9ad6a); border-radius: 9999px; background: transparent; color: var(--color-bark-600, #605552); font-family: 'ScalySans', 'Bookinsanity', Georgia, serif; font-size: 11px; font-weight: 500; line-height: 1.5; letter-spacing: 0.04em; text-transform: uppercase; }"
+    },
+    {
+      "name": "Role Filter Chip",
+      "kind": "chip",
+      "description": "Party role filter chip. Inactive is a white pill with a warm hairline and 44px minimum target; active tints its fill 14% with the role's light hue and borders with the full hue while the label stays Bark 600 so it clears AA. Role hues carry light and dark steps in ROLE_CONFIG; dark uses the dark step tinted over Bark 800. Selection rides aria-pressed and a weight step, never colour alone.",
+      "html": "<button class=\"ds-role-chip\" type=\"button\" aria-pressed=\"false\">Tank <span class=\"ds-role-count\">2</span></button>\n<button class=\"ds-role-chip ds-role-chip--active\" type=\"button\" aria-pressed=\"true\" style=\"--role-light: #8f2f12; --role-dark: #c2603f;\">Damage Dealer <span class=\"ds-role-count\">3</span></button>",
+      "css": ".ds-role-chip { display: inline-flex; min-height: 2.75rem; min-width: 2.75rem; align-items: center; justify-content: center; gap: 5px; padding: 4px 14px; border: 1px solid #d9d3cf; border-radius: 9999px; background: #ffffff; color: #605552; font-family: 'ScalySans', 'Bookinsanity', Georgia, serif; font-size: 11px; font-weight: 500; line-height: 1.5; cursor: pointer; transition: background-color 150ms ease-out, border-color 150ms ease-out, color 150ms ease-out, box-shadow 150ms ease-out; } @media (hover: hover) { .ds-role-chip:hover { background: #f1eceb; color: #2a2010; } } .ds-role-chip:active { background: #f1eceb; color: #2a2010; } .ds-role-chip:focus-visible { outline: 2px solid #697066; outline-offset: 2px; } .ds-role-chip--active { color: #605552; font-weight: 600; background: color-mix(in srgb, var(--role-light) 14%, #ffffff); border-color: var(--role-light); } .ds-role-count { display: inline-flex; align-items: center; justify-content: center; min-width: 16px; height: 16px; padding: 0 4px; border-radius: 9999px; background: rgb(0 0 0 / 0.08); font-size: 10px; font-weight: 700; line-height: 1; font-variant-numeric: tabular-nums; }"
     },
     {
       "name": "Stat Tile",
       "kind": "card",
       "refersTo": "stat-tile",
-      "description": "The atom of the character Card: a 7px-radius plate with a 3px Gold cap, uppercase label, bold metric.",
-      "html": "<div class=\"ds-stat-tile\"><div class=\"ds-stat-label\">Hit Points</div><div class=\"ds-stat-value\">42</div></div>",
-      "css": ".ds-stat-tile { display: flex; flex-direction: column; gap: 2px; padding: 8px; text-align: center; background: #1b1716; border: 1px solid #3f3632; border-top: 3px solid #c68000; border-radius: 7px; font-family: ui-sans-serif, system-ui, sans-serif; } .ds-stat-label { font-size: 10px; font-weight: 500; letter-spacing: 0.05em; text-transform: uppercase; color: #948985; } .ds-stat-value { font-size: 18px; font-weight: 700; line-height: 1.1; color: #f1eceb; }"
+      "description": "The atom of the character Card: a 7px-radius plate with a 3px accent cap, uppercase 12px label and bold metric, 8px padding. Light is Bark 100 with an Oxblood cap and gray-300 hairline; dark steps to Bark Black with a Bark 600 border and Gold Leaf cap.",
+      "html": "<div class=\"ds-stat-tile\"><span class=\"ds-stat-label\">AC</span><span class=\"ds-stat-value\">16</span></div>",
+      "css": ".ds-stat-tile { display: flex; flex-direction: column; gap: 2px; padding: 8px; text-align: center; background: #f8f6f5; border: 1px solid #d9d3cf; border-top: 3px solid #58180d; border-radius: 7px; font-family: ui-sans-serif, system-ui, sans-serif; } .ds-stat-label { font-size: 12px; letter-spacing: 0.025em; text-transform: uppercase; color: #786d6a; } .ds-stat-value { font-size: 18px; font-weight: 700; line-height: 1.2; color: #1b1716; }"
     },
     {
       "name": "Arch Ability Tile",
       "kind": "card",
-      "refersTo": "arch-ability-tile",
-      "description": "The signature silhouette: 45% top corners, 8px bottom, accent cap, ability modifier over score.",
-      "html": "<div class=\"ds-ability-tile\"><div class=\"ds-ability-label\">STR</div><div class=\"ds-ability-value\">+3</div><div class=\"ds-ability-sub\">16</div></div>",
-      "css": ".ds-ability-tile { display: flex; flex-direction: column; gap: 1px; padding: 8px; text-align: center; background: #1b1716; border: 1px solid #3f3632; border-top: 3px solid #c68000; border-top-left-radius: 45%; border-top-right-radius: 45%; border-bottom-left-radius: 8px; border-bottom-right-radius: 8px; font-family: ui-sans-serif, system-ui, sans-serif; } .ds-ability-label { font-size: 12px; font-weight: 600; text-transform: uppercase; color: #948985; } .ds-ability-value { font-size: 20px; font-weight: 700; line-height: 1.1; color: #f1eceb; } .ds-ability-sub { font-size: 14px; color: #c7c0be; }"
-    },
-    {
-      "name": "Role Filter Chip",
-      "kind": "chip",
-      "description": "Party role filter; inactive is a muted gray pill, active fills with the role color and lifts.",
-      "html": "<span class=\"ds-role-chip\">Tank</span>\n<span class=\"ds-role-chip ds-role-chip--active\" style=\"--ds-role: #4a90d9;\">Damage Dealer</span>",
-      "css": ".ds-role-chip { display: inline-flex; align-items: center; padding: 6px 12px; border-radius: 9999px; background: #3f3632; color: #c7c0be; font-family: ui-sans-serif, system-ui, sans-serif; font-size: 12px; font-weight: 500; cursor: pointer; transition: background-color 150ms cubic-bezier(0.4,0,0.2,1), box-shadow 150ms cubic-bezier(0.4,0,0.2,1); } .ds-role-chip:hover { background: #4b4139; } .ds-role-chip--active { background: var(--ds-role, #4a90d9); color: #ffffff; box-shadow: 0 4px 6px -1px rgb(0 0 0 / 0.1), 0 2px 4px -2px rgb(0 0 0 / 0.1); }"
+      "description": "The signature silhouette: 45% top corners over 8px bottom corners, 3px accent cap, ability modifier over raw score with a save line beneath. It is the same plate as the stat tile with the arch cut into its top corners; light uses Oxblood as the cap, dark swaps to Gold Leaf.",
+      "html": "<div class=\"ds-ability-tile\"><span class=\"ds-ability-label\">STR</span><span class=\"ds-ability-value\">+3</span><span class=\"ds-ability-sub\">16</span><span class=\"ds-ability-save\">SAVE +3</span></div>",
+      "css": ".ds-ability-tile { display: flex; flex-direction: column; gap: 1px; padding: 8px; text-align: center; background: #f8f6f5; border: 1px solid #d9d3cf; border-top: 3px solid #58180d; border-radius: 45% 45% 8px 8px; font-family: ui-sans-serif, system-ui, sans-serif; } .ds-ability-label { font-size: 12px; font-weight: 600; text-transform: uppercase; color: #786d6a; } .ds-ability-value { font-size: 20px; font-weight: 700; line-height: 1.1; color: #1b1716; } .ds-ability-sub { font-size: 14px; color: #605552; } .ds-ability-save { font-size: 12px; color: #786d6a; }"
     },
     {
       "name": "Card Heading (light)",
       "kind": "card",
       "refersTo": "card-header",
-      "description": "The character card header: portrait, Cinzel name, ScalySans meta, gold-rule pills, and the capped HP plate.",
-      "html": "<header class=\"ds-char-header\"><img class=\"ds-char-portrait\" src=\"\" alt=\"Valkian portrait\" /><div class=\"ds-char-id\"><h3 class=\"ds-char-name\">Valkian of Balanced Soul</h3><p class=\"ds-char-meta\">Wood Elf - Monk 6 (Warrior of Mercy)</p><p class=\"ds-char-tags\"><span class=\"ds-char-pill\">Neutral Good</span><span class=\"ds-char-pill\">Wayfarer</span></p></div><div class=\"ds-char-hp\"><span class=\"ds-char-hp-label\">Hit Points</span><span class=\"ds-char-hp-value\">58</span><span class=\"ds-char-hp-temp\">+0 temp</span></div></header>",
-      "css": ".ds-char-header { display: flex; align-items: center; gap: 16px; padding: 16px 20px; background: #f8f6f5; border-bottom: 2px solid #c9ad6a; font-family: Georgia, serif; } .ds-char-portrait { width: 60px; height: 76px; object-fit: cover; flex-shrink: 0; background: #f1eceb; border: 1px solid #c7c0be; border-top-left-radius: 7px; border-top-right-radius: 7px; border-bottom-left-radius: 45%; border-bottom-right-radius: 45%; } .ds-char-id { flex: 1 1 0; min-width: 0; } .ds-char-name { margin: 0; font-family: Cinzel, Georgia, serif; font-size: 1.35rem; font-weight: 600; line-height: 1.15; letter-spacing: 0.01em; color: #58180d; } .ds-char-meta { margin: 3px 0 0; font-family: 'ScalySans', Georgia, serif; font-size: 0.8125rem; line-height: 1.4; letter-spacing: 0.04em; text-transform: uppercase; color: #605552; } .ds-char-tags { display: flex; flex-wrap: wrap; gap: 6px; margin: 8px 0 0; } .ds-char-pill { display: inline-flex; align-items: center; padding: 2px 9px; font-family: 'ScalySans', Georgia, serif; font-size: 11px; line-height: 1.5; letter-spacing: 0.04em; text-transform: uppercase; color: #605552; background: transparent; border: 1px solid #c9ad6a; border-radius: 9999px; } .ds-char-hp { flex-shrink: 0; display: flex; flex-direction: column; align-items: center; gap: 1px; padding: 8px 14px; text-align: center; background: #ffffff; border: 1px solid #c9ad6a; border-top: 3px solid #58180d; border-radius: 7px; } .ds-char-hp-label { font-size: 9px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: #948985; } .ds-char-hp-value { font-family: 'ScalySans', Georgia, serif; font-size: 1.35rem; font-weight: 700; line-height: 1; color: #58180d; font-variant-numeric: tabular-nums; } .ds-char-hp-temp { font-size: 10px; color: #948985; }"
+      "description": "The character card header: portrait, Cinzel name (h2), ScalySans meta, gold-rule pills and the capped HP plate. Both the name and meta line are single-line and truncate with an ellipsis so the header keeps its shape at any card width; the full name stays in the hover title and on the character page. Below 400px of container width the HP plate is dropped.",
+      "html": "<header class=\"ds-char-header\"><img class=\"ds-char-portrait\" src=\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='60' height='76'%3E%3Crect width='60' height='76' fill='%23f1eceb'/%3E%3C/svg%3E\" alt=\"Valkian portrait\" /><div class=\"ds-char-id\"><h2 class=\"ds-char-name\">Valkian of Balanced Soul</h2><p class=\"ds-char-meta\">Wood Elf - Monk 6 (Warrior of Mercy)</p><p class=\"ds-char-tags\"><span class=\"ds-char-pill\">Neutral Good</span><span class=\"ds-char-pill\">Wayfarer</span></p></div><div class=\"ds-char-hp\"><span class=\"ds-char-hp-label\">Hit Points</span><span class=\"ds-char-hp-value\">58</span><span class=\"ds-char-hp-temp\">+0 temp</span></div></header>",
+      "css": ".ds-char-header { display: flex; align-items: center; gap: 16px; padding: 16px 20px; background: #f8f6f5; border-bottom: 2px solid #c9ad6a; font-family: 'Bookinsanity', Georgia, serif; } .ds-char-portrait { display: block; width: 60px; height: 76px; flex-shrink: 0; object-fit: cover; background: #f1eceb; border: 1px solid #c7c0be; border-top-left-radius: 7px; border-top-right-radius: 7px; border-bottom-left-radius: 45%; border-bottom-right-radius: 45%; } .ds-char-id { flex: 1 1 0; min-width: 0; } .ds-char-name { margin: 0; font-family: Cinzel, 'Bookinsanity', Georgia, serif; font-size: 1.35rem; font-weight: 600; line-height: 1.15; letter-spacing: 0.01em; color: #58180d; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; } .ds-char-meta { margin: 3px 0 0; font-family: 'ScalySans', 'Bookinsanity', Georgia, serif; font-size: 0.8125rem; line-height: 1.4; letter-spacing: 0.04em; text-transform: uppercase; color: #605552; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; } .ds-char-tags { display: flex; flex-wrap: wrap; gap: 6px; margin: 8px 0 0; } .ds-char-pill { display: inline-flex; align-items: center; max-width: 100%; flex-wrap: wrap; padding: 2px 9px; border: 1px solid #c9ad6a; border-radius: 9999px; background: transparent; color: #605552; font-family: 'ScalySans', 'Bookinsanity', Georgia, serif; font-size: 11px; line-height: 1.5; letter-spacing: 0.04em; text-transform: uppercase; } .ds-char-hp { flex-shrink: 0; display: flex; flex-direction: column; align-items: center; gap: 1px; padding: 8px 14px; text-align: center; background: #ffffff; border: 1px solid #c9ad6a; border-top: 3px solid #58180d; border-radius: 7px; } .ds-char-hp-label { font-size: 9px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: #605552; } .ds-char-hp-value { font-family: 'ScalySans', 'Bookinsanity', Georgia, serif; font-size: 1.35rem; font-weight: 700; line-height: 1; color: #58180d; font-variant-numeric: tabular-nums; } .ds-char-hp-temp { font-size: 10px; color: #605552; }"
     },
     {
       "name": "Card Heading (dark)",
       "kind": "card",
       "refersTo": "card-header-dark",
-      "description": "The same heading inverted: the surface steps down, the ink steps up, and the accent swaps from Oxblood to Gold Leaf.",
-      "html": "<header class=\"ds-char-header ds-char-header--dark\"><img class=\"ds-char-portrait\" src=\"\" alt=\"Valkian portrait\" /><div class=\"ds-char-id\"><h3 class=\"ds-char-name\">Valkian of Balanced Soul</h3><p class=\"ds-char-meta\">Wood Elf - Monk 6 (Warrior of Mercy)</p><p class=\"ds-char-tags\"><span class=\"ds-char-pill\">Neutral Good</span><span class=\"ds-char-pill\">Wayfarer</span></p></div><div class=\"ds-char-hp\"><span class=\"ds-char-hp-label\">Hit Points</span><span class=\"ds-char-hp-value\">58</span><span class=\"ds-char-hp-temp\">+0 temp</span></div></header>",
-      "css": ".ds-char-header--dark { background: #2e2421; border-bottom-color: #867347; color: #f1eceb; } .ds-char-header--dark .ds-char-portrait { background: #3f3632; border-color: #605552; } .ds-char-header--dark .ds-char-name { color: #f1eceb; } .ds-char-header--dark .ds-char-meta { color: #c7c0be; } .ds-char-header--dark .ds-char-pill { color: #d4c4a8; border-color: #4a403a; } .ds-char-header--dark .ds-char-hp { background: #1b1716; border-color: #4a403a; border-top-color: #c68000; } .ds-char-header--dark .ds-char-hp-value { color: #c68000; }"
+      "description": "The same heading inverted: the surface steps down to Bark 800, ink steps up to Bark 200, the rule steps to Gold Rule Dark and the single accent swaps from Oxblood to Gold Leaf. Nothing in the heading changes shape, size or spacing between themes.",
+      "html": "<header class=\"ds-char-header ds-char-header--dark\"><img class=\"ds-char-portrait\" src=\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='60' height='76'%3E%3Crect width='60' height='76' fill='%23f1eceb'/%3E%3C/svg%3E\" alt=\"Valkian portrait\" /><div class=\"ds-char-id\"><h2 class=\"ds-char-name\">Valkian of Balanced Soul</h2><p class=\"ds-char-meta\">Wood Elf - Monk 6 (Warrior of Mercy)</p><p class=\"ds-char-tags\"><span class=\"ds-char-pill\">Neutral Good</span><span class=\"ds-char-pill\">Wayfarer</span></p></div><div class=\"ds-char-hp\"><span class=\"ds-char-hp-label\">Hit Points</span><span class=\"ds-char-hp-value\">58</span><span class=\"ds-char-hp-temp\">+0 temp</span></div></header>",
+      "css": ".ds-char-header--dark { background: #2e2421; border-bottom-color: #867347; } .ds-char-header--dark .ds-char-portrait { background: #3f3632; border-color: #605552; } .ds-char-header--dark .ds-char-name { color: #f1eceb; } .ds-char-header--dark .ds-char-meta { color: #c7c0be; } .ds-char-header--dark .ds-char-pill { color: #d4c4a8; border-color: #4a403a; } .ds-char-header--dark .ds-char-hp { background: #1b1716; border-color: #4a403a; border-top-color: #c68000; } .ds-char-header--dark .ds-char-hp-label, .ds-char-header--dark .ds-char-hp-temp { color: #c7c0be; } .ds-char-header--dark .ds-char-hp-value { color: #c68000; }"
     },
     {
       "name": "Admonition Ribbon",
@@ -604,12 +744,19 @@
       "css": ".ds-admonition { padding: 8px 16px; background: #f8f6f5; color: #2a2010; border-top: 2px solid #697066; border-bottom: 2px solid #697066; border-radius: 0; box-shadow: 0 0.25em 1.25em -0.5em rgba(0,0,0,0.5); font-family: 'ScalySans', Georgia, serif; font-size: 0.75rem; line-height: 1.5; position: relative; transition: box-shadow 400ms ease-in-out; } .ds-admonition::before, .ds-admonition::after { content: ''; position: absolute; top: -0.5em; bottom: -0.5em; width: 0.5em; background: inherit; z-index: 0; } .ds-admonition::before { left: 0; clip-path: polygon(0.5em 0, 100% 0.5em, 0 0.5em, 0 calc(100% - 0.5em), 100% calc(100% - 0.5em), 100% 100%, 0.5em 100%, 0 0.5em); } .ds-admonition::after { right: 0; clip-path: polygon(0 0, 100% 0.5em, 100% calc(100% - 0.5em), 0 100%, 0.5em 100%, 100% 0.5em, 100% 0.5em, 0 0.5em); }"
     },
     {
+      "name": "Blockquote Frame",
+      "kind": "custom",
+      "description": "A quoted rule drawn as an open frame rather than an indented block: 2px Oxblood (#58180d) down each side in light, Gold Leaf (#c68000) in dark, a dot at every corner, zero radius, top and bottom edges open, ScalySans text and the aside's ambient shadow rather than a tinted glow of its own. The top dots use the blockquote's own pseudo-elements and the bottom pair borrow the last child's; the Handbook print stylesheet pins the frame as one block so a sheet boundary cannot split a quote across columns.",
+      "html": "<blockquote class=\"ds-quote\"><p>A creature can only benefit from one short rest between long rests.</p></blockquote>",
+      "css": ".ds-quote { --dnd-quote-ink: #58180d; position: relative; margin: 0.75rem 0 1.5rem; padding: 0.5rem 1rem; border: 0; border-inline: 2px solid var(--dnd-quote-ink); border-radius: 0; background: transparent; color: #2a2010; font-family: 'ScalySans', 'Bookinsanity', Georgia, serif; font-size: 1rem; line-height: 1.75; box-shadow: 0 0.25em 1.25em -0.5em rgba(0, 0, 0, 0.5); transition: box-shadow 0.4s ease-in-out; } .ds-quote p { margin: 0; } .ds-quote::before, .ds-quote::after, .ds-quote > :last-child::before, .ds-quote > :last-child::after { content: ''; position: absolute; width: 0.36em; height: 0.36em; border-radius: 50%; background-color: var(--dnd-quote-ink); } .ds-quote::before { top: -0.18em; left: 0; transform: translateX(-66%); } .ds-quote::after { top: -0.18em; right: 0; transform: translateX(66%); } .ds-quote > :last-child::before { bottom: 0; left: 0; transform: translate(-66%, 50%); } .ds-quote > :last-child::after { bottom: 0; right: 0; transform: translate(66%, 50%); }"
+    },
+    {
       "name": "Ledger Panel",
       "kind": "card",
       "refersTo": "tool-panel",
-      "description": "The Point Buy tool's surface, built from the material the rulebook spread established: Bark 100 #f8f6f5 in light and Bark 800 #2e2421 in dark, a 1px Gold Rule #c9ad6a border stepping to Gold Rule Dark #867347, an 8px radius, card-rest in light and no shadow in dark, and the 3px accent cap - Oxblood in light, Gold Leaf in dark. The head is the Card Heading's construction - a printed title over an uppercase meta line, closed by a 2px gold rule at its lower edge. Six ability lines share a baseline, a dotted leader and one cost column, and each name is a two-press trade handle. The foot is three identical entries - label at the Micro Label step, figure at the Title step - and the points readout is one of them rather than a treatment of its own. Every value is a themed custom property, declared once and re-declared for the dark theme; the surface does not hold one value across both.",
-      "html": "<div class=\"ds-panel\"><div class=\"ds-head\"><p class=\"ds-title\">Point Buy</p><p class=\"ds-meta\">Spend the 27-point pool across all six abilities.</p></div><div class=\"ds-body\"><div class=\"ds-rule\"><span class=\"ds-name\">Strength<i class=\"ds-leader\"></i></span><span class=\"ds-score\">15</span><span class=\"ds-mod\">+2</span><span class=\"ds-cost\">Cost 9 &middot; max</span><span class=\"ds-steps\"><button class=\"ds-step\" aria-label=\"Decrease Strength\">&minus;</button><button class=\"ds-step\" aria-label=\"Increase Strength\">+</button></span></div><div class=\"ds-foot\"><p class=\"ds-total\"><span class=\"ds-label\">Modifier total</span><b>-6</b></p><p class=\"ds-total\"><span class=\"ds-label\">Spent</span><b>0</b></p><p class=\"ds-total\"><span class=\"ds-label\">Points left</span><b>27</b></p></div></div></div>",
-      "css": ".ds-panel { position: relative; padding: 16px; border: 1px solid #c9ad6a; border-radius: 8px; background: #f8f6f5; box-shadow: 0 1px 2px 0 rgb(0 0 0 / 0.05); } .ds-panel::before { content: ''; position: absolute; inset-inline: -1px; top: -1px; height: 3px; border-radius: 8px 8px 0 0; background: #58180d; } .ds-head { padding-bottom: 12px; margin-bottom: 8px; border-bottom: 2px solid #c9ad6a; } .ds-title { margin: 0; font-family: Cinzel, Georgia, serif; font-size: 1.35rem; font-weight: 600; line-height: 1.15; letter-spacing: 0.01em; color: #58180d; } .ds-meta { margin: 3px 0 0; font-family: ScalySans, sans-serif; font-size: 0.8125rem; line-height: 1.4; letter-spacing: 0.04em; text-transform: uppercase; color: #605552; } .ds-rule { display: grid; grid-template-columns: minmax(0, 1fr) auto auto auto auto; align-items: center; gap: 0 12px; padding: 8px 0; border-bottom: 1px solid rgb(201 173 106 / 0.42); } .ds-name { display: flex; align-items: center; gap: 8px; font-family: Cinzel, Georgia, serif; font-size: 16px; color: #2a2010; white-space: nowrap; } .ds-leader { flex: 1; min-width: 1rem; align-self: center; border-bottom: 1px dotted #c9ad6a; opacity: 0.7; } .ds-score { font-family: Cinzel, Georgia, serif; font-size: 20px; font-weight: 600; color: #2a2010; font-variant-numeric: tabular-nums; } .ds-mod { display: grid; width: 44px; height: 28px; place-items: center; border-radius: 999px; background: #f1eceb; font-family: ScalySans, sans-serif; font-weight: 700; font-size: 13px; color: #2a2010; font-variant-numeric: tabular-nums; } .ds-cost { width: 120px; text-align: right; font-family: ScalySans, sans-serif; font-size: 12px; color: #605552; font-variant-numeric: tabular-nums; } .ds-step { display: grid; width: 44px; height: 44px; place-items: center; border-radius: 8px; cursor: pointer; border: 1px solid #c9ad6a; background: transparent; color: #f7860f; font-size: 18px; line-height: 1; transition: background-color 150ms ease-out; } .ds-step:hover { background: #f1eceb; } .ds-step:focus-visible { outline: 2px solid #1b1716; outline-offset: 2px; } .ds-foot { display: flex; flex-wrap: wrap; align-items: baseline; gap: 8px 20px; margin-top: 12px; padding-top: 12px; border-top: 1px solid rgb(201 173 106 / 0.42); } .ds-total { display: flex; align-items: baseline; gap: 6px; margin: 0; } .ds-label { font-family: ScalySans, sans-serif; font-size: 0.5625rem; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: #605552; } .ds-total b { font-family: Cinzel, Georgia, serif; font-size: 1.25rem; font-weight: 600; line-height: 1; color: #2a2010; font-variant-numeric: tabular-nums; }"
+      "description": "The Point Buy tool's surface, built from the material the rulebook spread established: Bark 100 #f8f6f5 in light and Bark 800 #2e2421 in dark, a 1px Gold Rule #c9ad6a border stepping to Gold Rule Dark #867347, an 8px radius, card-rest in light and no shadow in dark, and the 3px accent cap - Oxblood in light, Gold Leaf in dark. The head is the Card Heading's construction - a printed title over an uppercase meta line, closed by a 2px gold rule at its lower edge. Six ability lines share a baseline, a dotted leader and one cost column; each name is a two-press trade handle with aria-pressed and a changing accessible label. The foot is three identical entries - label at the Micro Label step, figure at the Title step - and the points readout is one of them rather than a treatment of its own.",
+      "html": "<div class=\"ds-panel\"><div class=\"ds-head\"><p class=\"ds-title\">Point Buy</p><p class=\"ds-meta\">Spend the 27-point pool across all six abilities.</p></div><div class=\"ds-body\"><p class=\"ds-hint\">Names trade: press one, then another, to swap their scores.</p><div class=\"ds-rule\"><span class=\"ds-id\"><button class=\"ds-trade\" type=\"button\" aria-pressed=\"false\" aria-label=\"Pick up Strength, 15, to trade its score\"><span class=\"ds-name\">Strength</span></button><span class=\"ds-leader\"></span></span><span class=\"ds-score\">15</span><span class=\"ds-mod\">+2</span><span class=\"ds-cost\">Cost 9 &middot; max</span><span class=\"ds-steps\"><button class=\"ds-step\" type=\"button\" aria-label=\"Decrease Strength\">&minus;</button><button class=\"ds-step\" type=\"button\" aria-label=\"Increase Strength\">+</button></span></div><div class=\"ds-foot\"><p class=\"ds-total\"><span class=\"ds-label\">Modifier total</span><b>-6</b></p><p class=\"ds-total\"><span class=\"ds-label\">Spent</span><b>0</b></p><p class=\"ds-total\"><span class=\"ds-label\">Points left</span><b>27</b></p></div></div></div>",
+      "css": ".ds-panel { position: relative; padding: 16px; border: 1px solid #c9ad6a; border-radius: 8px; background: #f8f6f5; box-shadow: 0 1px 2px 0 rgb(0 0 0 / 0.05); color: #2a2010; font-family: 'Bookinsanity', Georgia, serif; } .ds-panel::before { content: ''; position: absolute; inset-inline: -1px; top: -1px; height: 3px; border-radius: 8px 8px 0 0; background: #58180d; } .ds-head { padding-bottom: 12px; margin-bottom: 8px; border-bottom: 2px solid #c9ad6a; } .ds-title { margin: 0; font-family: Cinzel, 'Bookinsanity', Georgia, serif; font-size: 1.35rem; font-weight: 600; line-height: 1.15; letter-spacing: 0.01em; color: #58180d; overflow-wrap: break-word; } .ds-meta { margin: 3px 0 0; font-family: 'ScalySans', 'Bookinsanity', Georgia, serif; font-size: 0.8125rem; line-height: 1.4; letter-spacing: 0.04em; text-transform: uppercase; color: #605552; } .ds-body { padding-top: 4px; } .ds-hint { margin: 4px 0 8px; font-size: 1rem; line-height: 1.5; color: #605552; } .ds-rule { display: grid; grid-template-columns: minmax(0, 1fr) auto auto auto auto; align-items: center; gap: 0 12px; padding: 8px 0; border-bottom: 1px solid rgb(201 173 106 / 0.42); } .ds-id { display: flex; align-items: baseline; gap: 8px; min-width: 0; } .ds-trade { display: inline-flex; align-items: baseline; min-height: 2.75rem; padding: 0; border: 0; border-radius: 8px; background: transparent; color: inherit; cursor: pointer; font: inherit; text-align: start; } .ds-trade:focus-visible { outline: 2px solid #1b1716; outline-offset: 2px; } .ds-name { font-family: Cinzel, 'Bookinsanity', Georgia, serif; font-size: 1rem; line-height: 1; letter-spacing: 0.02em; white-space: nowrap; } .ds-leader { flex: 1; min-width: 0.75rem; align-self: center; height: 0; transform: translateY(-3px); border-bottom: 1px dotted rgb(201 173 106 / 0.42); opacity: 0.7; } .ds-score { min-width: 1.4ch; text-align: center; font-family: Cinzel, 'Bookinsanity', Georgia, serif; font-size: 1.25rem; font-weight: 600; line-height: 1; color: #2a2010; font-variant-numeric: tabular-nums; } .ds-mod { display: grid; width: 2.75rem; height: 1.75rem; place-items: center; border-radius: 999px; background: #f1eceb; font-family: 'ScalySans', 'Bookinsanity', Georgia, serif; font-size: 0.8125rem; font-weight: 700; color: #2a2010; font-variant-numeric: tabular-nums; } .ds-cost { width: 7.5rem; text-align: right; font-family: 'ScalySans', 'Bookinsanity', Georgia, serif; font-size: 0.75rem; letter-spacing: 0.04em; white-space: nowrap; color: #605552; font-variant-numeric: tabular-nums; } .ds-steps { display: flex; gap: 6px; } .ds-step { display: inline-flex; width: 2.75rem; height: 2.75rem; align-items: center; justify-content: center; border: 1px solid #c9ad6a; border-radius: 8px; background: transparent; color: #f7860f; font-size: 1.125rem; line-height: 1; cursor: pointer; transition: background-color 150ms ease-out, transform 90ms ease-out; } @media (hover: hover) { .ds-step:hover:not(:disabled) { background: #f1eceb; } } .ds-step:active:not(:disabled) { transform: translateY(1px); } .ds-step:focus-visible { outline: 2px solid #1b1716; outline-offset: 2px; } .ds-foot { display: flex; flex-wrap: wrap; align-items: baseline; gap: 8px 20px; margin-top: 12px; padding-top: 12px; border-top: 1px solid rgb(201 173 106 / 0.42); } .ds-total { display: flex; align-items: baseline; gap: 6px; margin: 0; } .ds-label { font-family: 'ScalySans', 'Bookinsanity', Georgia, serif; font-size: 0.5625rem; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: #605552; } .ds-total b { font-family: Cinzel, 'Bookinsanity', Georgia, serif; font-size: 1.25rem; font-weight: 600; line-height: 1; color: #2a2010; font-variant-numeric: tabular-nums; }"
     },
     {
       "name": "Dice Tray Panel",
@@ -620,20 +767,35 @@
       "css": ".ds-tray-panel { position: relative; padding: 16px; border: 1px solid #c9ad6a; border-radius: 8px; background: #f8f6f5; box-shadow: 0 1px 2px 0 rgb(0 0 0 / 0.05); } .ds-tray-panel::before { content: ''; position: absolute; inset-inline: -1px; top: -1px; height: 3px; border-radius: 8px 8px 0 0; background: #58180d; } .ds-tray-head { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 10px 16px; padding-bottom: 12px; border-bottom: 2px solid #c9ad6a; } .ds-tray-title { margin: 0; font-family: Cinzel, Georgia, serif; font-size: 1.35rem; font-weight: 600; line-height: 1.15; letter-spacing: 0.01em; color: #58180d; } .ds-tray-meta { margin: 3px 0 0; font-family: ScalySans, sans-serif; font-size: 0.8125rem; line-height: 1.4; letter-spacing: 0.04em; text-transform: uppercase; color: #605552; } .ds-tray-row { display: flex; align-items: center; gap: 16px; padding: 8px 0; border-bottom: 1px solid rgb(201 173 106 / 0.42); } .ds-tray-id { display: flex; flex: 1 1 auto; align-items: baseline; gap: 8px; min-width: 0; } .ds-tray-name { font-family: Cinzel, Georgia, serif; font-size: 16px; color: #2a2010; white-space: nowrap; } .ds-tray-calc { font-family: ScalySans, sans-serif; font-size: 12px; color: #605552; font-variant-numeric: tabular-nums; } .ds-tray-leader { flex: 1 1 auto; min-width: 1rem; align-self: center; border-bottom: 1px dotted #c9ad6a; opacity: 0.7; } .ds-tray-dice { display: flex; flex: 0 0 auto; align-items: center; gap: 5px; padding: 5px; border: 1px solid rgb(201 173 106 / 0.42); border-radius: 7px; background: #f1eceb; } .ds-tray-die { display: grid; grid-template-columns: repeat(3, 1fr); place-items: center; width: 1.75rem; height: 1.75rem; padding: 0.21rem; border: 1px solid #605552; border-radius: 5px; background: #f8f6f5; } .ds-tray-die.ds-tray-die-dropped { border-style: dashed; } .ds-tray-die[data-face='6'] i:nth-of-type(1), .ds-tray-die[data-face='6'] i:nth-of-type(4), .ds-tray-die[data-face='6'] i:nth-of-type(7), .ds-tray-die[data-face='2'] i:nth-of-type(1), .ds-tray-die[data-face='2'] i:nth-of-type(9) { opacity: 1; } .ds-tray-pip { width: 0.315rem; height: 0.315rem; border-radius: 999px; background: #1b1716; opacity: 0; } .ds-tray-plate { display: flex; width: 5rem; height: 5rem; flex: 0 0 auto; flex-direction: column; align-items: center; justify-content: center; gap: 3px; border: 1px solid #c9ad6a; border-radius: 8px; background: #f1eceb; } .ds-tray-sum { font-family: Cinzel, Georgia, serif; font-size: 1.75rem; font-weight: 600; line-height: 1; color: #2a2010; font-variant-numeric: tabular-nums; } .ds-tray-mod { font-family: ScalySans, sans-serif; font-size: 0.5625rem; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: #605552; } .ds-tray-reroll { display: grid; width: 44px; height: 44px; flex: 0 0 auto; place-items: center; cursor: pointer; border: 1px solid #f7860f; border-radius: 999px; background: transparent; color: #f7860f; transition: background-color 150ms ease-out; } .ds-tray-reroll:hover { background: #f1eceb; } .ds-tray-reroll:focus-visible { outline: 2px solid #1b1716; outline-offset: 2px; } @media (prefers-reduced-motion: reduce) { .ds-tray-panel *, .ds-tray-reroll { transition-duration: 0.01ms !important; } }"
     },
     {
+      "name": "Feat Codex Panel",
+      "kind": "card",
+      "refersTo": "tool-panel-list",
+      "description": "The Feat Explorer's surface, and an instance of the Tool Panel with a larger job: the Ledger Panel's own Bark 100 / Bark 800 surface, 1px Gold Rule / Gold Rule Dark edge, 8px radius, card-rest in light and no shadow in dark, and the 3px cap - Oxblood in light, Gold Leaf in dark. Padding is 24px 28px (20px all round below sm), symmetric because the retired ribbon no longer reserves a gutter, and named tool-panel-list rather than tool-panel. The head closes with a 2px gold rule and announces the count once; the tier legend is a dl outside the collapsible filters so it is on the page at 320px, with the trailing note 'EB covers Level 19 and Level 21'. Cards sit on a 17rem auto-fill grid with a full Gold Rule 1px edge; the tier seal is a 2rem circle carrying a two-letter monogram and uses Moss 800, Gold and Oxblood in light, stepping to Moss 100, Gold and a Parchment-lifted Oxblood in dark. No private hexes: every value is a shared token or a color-mix over one.",
+      "html": "<div class=\"ds-codex\"><div class=\"ds-codex-title\"><h2 class=\"ds-codex-heading\">Feat Codex</h2><p class=\"ds-codex-count\">219 of 219 feats on this sheet</p></div><div class=\"ds-codex-legend\"><span class=\"ds-codex-legend-label\">Tier seals</span><span class=\"ds-codex-key\"><span class=\"ds-codex-seal ds-codex-seal--origin\">OR</span> Origin</span><span class=\"ds-codex-key\"><span class=\"ds-codex-seal ds-codex-seal--general\">GE</span> General</span><span class=\"ds-codex-key\"><span class=\"ds-codex-seal ds-codex-seal--epic\">EB</span> Epic Boon</span><span class=\"ds-codex-note\">EB covers Level 19 and Level 21.</span></div><article class=\"ds-codex-card\"><div class=\"ds-codex-card-head\"><h3 class=\"ds-codex-name\">Chef</h3><span class=\"ds-codex-seal ds-codex-seal--general\">GE</span></div><p class=\"ds-codex-prereq\"><span class=\"ds-codex-prereq-k\">Requires</span>Level 4+</p><div class=\"ds-codex-abil\"><span class=\"ds-codex-chip\">Constitution</span><span class=\"ds-codex-chip\">Wisdom</span></div><div class=\"ds-codex-foot\"><span class=\"ds-codex-tier\">General</span><span>&middot;</span><span>Xanathar's Guide to Everything</span></div></article></div>",
+      "css": ".ds-codex { position: relative; padding: 24px 28px; background: #f8f6f5; border: 1px solid #c9ad6a; border-radius: 8px; box-shadow: 0 1px 2px 0 rgb(0 0 0 / 0.05); color: #2a2010; font-family: 'Bookinsanity', Georgia, serif; } .ds-codex::before { content: ''; position: absolute; inset-inline: -1px; top: -1px; height: 3px; border-radius: 8px 8px 0 0; background: #58180d; } .ds-codex-title { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 1rem; margin-bottom: 18px; padding-bottom: 12px; border-bottom: 2px solid #c9ad6a; } .ds-codex-heading { margin: 0; font-family: Cinzel, 'Bookinsanity', Georgia, serif; font-size: 1.35rem; font-weight: 600; letter-spacing: 0.04em; color: #58180d; } .ds-codex-count { margin: 0; font-family: 'ScalySans', 'Bookinsanity', Georgia, serif; font-size: 0.8125rem; letter-spacing: 0.04em; text-transform: uppercase; color: #605552; font-variant-numeric: tabular-nums; } .ds-codex-legend { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 22px; margin-bottom: 20px; padding: 12px 0; border-top: 1px solid rgb(201 173 106 / 0.42); border-bottom: 1px solid rgb(201 173 106 / 0.42); font-family: 'ScalySans', 'Bookinsanity', Georgia, serif; font-size: 0.6875rem; color: #605552; } .ds-codex-legend-label { font-size: 0.5625rem; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; } .ds-codex-key { display: inline-flex; align-items: center; gap: 7px; } .ds-codex-seal { flex: 0 0 auto; display: grid; place-items: center; width: 1.25rem; height: 1.25rem; border-radius: 50%; font-family: 'ScalySans', 'Bookinsanity', Georgia, serif; font-size: 0.5625rem; font-weight: 700; line-height: 1; box-shadow: inset 0 0 0 1px rgb(201 173 106 / 0.42), inset 0 -2px 4px rgb(42 32 16 / 0.26); } .ds-codex-card .ds-codex-seal { width: 2rem; height: 2rem; font-size: 0.625rem; } .ds-codex-seal--origin { background: #363b17; color: #e8ede1; } .ds-codex-seal--general { background: #c68000; color: #2a2010; } .ds-codex-seal--epic { background: #58180d; color: #d4c4a8; } .ds-codex-note { margin-left: 6px; } .ds-codex-note::before { content: '\\00b7'; margin-right: 6px; } .ds-codex-card { display: flex; flex-direction: column; gap: 10px; max-width: 17rem; padding: 14px 15px; background: #f1eceb; border: 1px solid #c9ad6a; border-radius: 6px; box-shadow: 0 1px 2px 0 rgb(0 0 0 / 0.04); } .ds-codex-card-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 10px; } .ds-codex-name { margin: 0; font-family: Cinzel, 'Bookinsanity', Georgia, serif; font-size: 0.9375rem; font-weight: 700; line-height: 1.3; color: #2a2010; overflow-wrap: anywhere; } .ds-codex-prereq { margin: 0; font-size: 0.8125rem; font-style: italic; line-height: 1.45; color: #605552; overflow-wrap: anywhere; } .ds-codex-prereq-k { margin-right: 6px; font-family: 'ScalySans', 'Bookinsanity', Georgia, serif; font-style: normal; font-size: 0.5625rem; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; } .ds-codex-abil { display: flex; flex-wrap: wrap; gap: 5px; } .ds-codex-chip { display: inline-flex; align-items: center; gap: 5px; padding: 3px 7px; border: 1px solid color-mix(in srgb, #c9ad6a 55%, transparent); border-radius: 999px; background: color-mix(in srgb, #c9ad6a 16%, #f8f6f5); font-family: 'ScalySans', 'Bookinsanity', Georgia, serif; font-size: 0.6875rem; font-weight: 600; color: #2a2010; } .ds-codex-chip::before { content: ''; width: 6px; height: 6px; border-radius: 50%; background: #c68000; } .ds-codex-foot { display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px; margin-top: auto; padding-top: 8px; border-top: 1px solid rgb(201 173 106 / 0.42); font-family: 'ScalySans', 'Bookinsanity', Georgia, serif; font-size: 0.625rem; letter-spacing: 0.04em; text-transform: uppercase; color: #605552; } .ds-codex-tier { font-weight: 700; color: #2a2010; } @media (max-width: 39.999rem) { .ds-codex { padding: 20px; } }"
+    },
+    {
       "name": "Rulebook Tools Panel",
       "kind": "card",
       "refersTo": "tool-panel",
-      "description": "The site index's one raised surface and the reference both other tools were built against: the same cap, border, radius and light-only shadow. It sits on a printed sheet rather than a neutral ground, so the page's other 15 destinations are hairline-separated contents rows and never cards. The part numeral is inside the title on the title's own baseline, in Gold Leaf against the Oxblood heading ink, and the part's standfirst is the page's italic voice. The row's cue is a Pill in bark ink rather than a hue, because a tinted cue cannot clear 4.5:1 on this panel.",
-      "html": "<div class=\"ds-rb-panel\"><p class=\"ds-rb-part\"><span class=\"ds-rb-numeral\">III</span> Tools</p><ul class=\"ds-rb-list\"><li><a class=\"ds-rb-entry\" href=\"#\"><span class=\"ds-rb-folio\">12</span><span class=\"ds-rb-icon\"><svg viewBox=\"0 0 24 24\" width=\"20\" height=\"20\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" aria-hidden=\"true\"><rect x=\"3\" y=\"3\" width=\"18\" height=\"18\" rx=\"3\"/><circle cx=\"8.5\" cy=\"8.5\" r=\"1.2\" fill=\"currentColor\"/><circle cx=\"15.5\" cy=\"15.5\" r=\"1.2\" fill=\"currentColor\"/><circle cx=\"12\" cy=\"12\" r=\"1.2\" fill=\"currentColor\"/></svg><span class=\"ds-rb-text\"><span class=\"ds-rb-name\">Dice Roller</span><span class=\"ds-rb-desc\">Roll 4d6, drop the lowest, and swap two abilities&rsquo; results.</span></span><span class=\"ds-rb-cue\">Mid-session</span></a></li></ul></div>",
-      "css": ".ds-rb-panel { position: relative; padding: 8px 12px 12px; border: 1px solid #c9ad6a; border-radius: 8px; background: #f8f6f5; box-shadow: 0 1px 2px 0 rgb(0 0 0 / 0.05); } .ds-rb-panel::before { content: ''; position: absolute; inset-inline: -1px; top: -1px; height: 3px; border-radius: 8px 8px 0 0; background: #58180d; } .ds-rb-part { display: flex; align-items: baseline; gap: 10px; margin: 0 16px 10px 0; font-family: Cinzel, Georgia, serif; font-size: 1.75rem; font-weight: 700; line-height: 1.1; color: #58180d; } .ds-rb-numeral { color: #c68000; } .ds-rb-part::after { content: ''; flex: 1; min-width: 24px; height: 2px; align-self: center; background: #c9ad6a; } .ds-rb-list { margin: 0; padding: 0; list-style: none; border-top: 1px solid rgb(201 173 106 / 0.42); } .ds-rb-entry { display: grid; grid-template-columns: 20px 20px minmax(0, 1fr) auto; align-items: start; gap: 0 8px; padding: 14px 8px; min-height: 2.75rem; color: inherit; text-decoration: none; border-radius: 8px; transition: background-color 150ms ease-out; } .ds-rb-entry + .ds-rb-entry { border-top: 1px solid rgb(201 173 106 / 0.42); } .ds-rb-folio { font-family: ScalySans, sans-serif; font-size: 0.6875rem; font-weight: 500; text-align: right; padding-top: 3px; color: #605552; font-variant-numeric: tabular-nums; } .ds-rb-icon { display: flex; align-items: center; justify-content: center; width: 24px; height: 24px; color: #605552; } .ds-rb-text { display: flex; flex-direction: column; gap: 3px; min-width: 0; } .ds-rb-name { font-family: Cinzel, Georgia, serif; font-size: 1.25rem; font-weight: 600; line-height: 1.25; color: #58180d; text-decoration: underline; text-decoration-color: rgb(201 173 106 / 0.42); text-decoration-thickness: 1px; text-underline-offset: 3px; } .ds-rb-desc { font-size: 1rem; line-height: 1.5; color: #605552; } .ds-rb-cue { align-self: center; padding: 3px 8px; border: 1px solid rgb(201 173 106 / 0.42); border-radius: 999px; font-family: ScalySans, sans-serif; font-size: 0.6875rem; font-weight: 500; letter-spacing: 0.04em; text-transform: uppercase; color: #605552; white-space: nowrap; } @media (hover: hover) { .ds-rb-entry:hover { background: #f8f6f5; } .ds-rb-entry:hover .ds-rb-name { text-decoration-color: #c68000; } .ds-rb-entry:hover .ds-rb-icon { color: #c68000; } } .ds-rb-entry:focus-visible { outline: 2px solid #697066; outline-offset: -2px; background: #f8f6f5; }"
+      "description": "The site index's one raised surface and the reference both other tools were built against: the same cap, border, radius and light-only shadow. The DM screen sets three panels side by side from 64rem, one part each, divided by 2px gold fold rules and bounded top and bottom by a 2px gold rule; below 64rem the panels stack with a horizontal fold rule between them. The Tools panel's heading sits outside the panel box, level with the other two panel headings: the Roman numeral inside the title on its own baseline in Gold Leaf against the Oxblood heading ink, a trailing 2px gold rule closing the heading line, and the standfirst below in italic. Entries are printed contents rows separated by hairlines, never cards; each row is folio, icon, name and cue pill in bark ink (never a hue) with the description below, floors at 44px. The panel's own hover tint is Bark 200 rather than the leaf's Bark 100, so it stays visible on the panel.",
+      "html": "<div class=\"ds-dms-panel\"><p class=\"ds-dms-panel-title\"><span class=\"ds-dms-panel-numeral\">III</span><span class=\"ds-dms-panel-name\">Tools</span><span class=\"ds-dms-panel-rule\" aria-hidden=\"true\"></span></p><p class=\"ds-dms-panel-standfirst\">What to hold in your hands at the table.</p><ul class=\"ds-dms-entries ds-dms-tool\"><li><a class=\"ds-dms-entry\" href=\"#\"><span class=\"ds-dms-entry-folio\">10</span><span class=\"ds-dms-entry-icon\"><svg viewBox=\"0 0 24 24\" width=\"20\" height=\"20\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" aria-hidden=\"true\"><rect x=\"3\" y=\"3\" width=\"18\" height=\"18\" rx=\"3\"/><circle cx=\"8.5\" cy=\"8.5\" r=\"1.2\" fill=\"currentColor\"/><circle cx=\"15.5\" cy=\"15.5\" r=\"1.2\" fill=\"currentColor\"/><circle cx=\"12\" cy=\"12\" r=\"1.2\" fill=\"currentColor\"/></svg></span><span class=\"ds-dms-entry-text\"><span class=\"ds-dms-entry-top\"><span class=\"ds-dms-entry-name\">Dice Roller</span><span class=\"ds-dms-entry-cue\">At the table</span></span><span class=\"ds-dms-entry-desc\">Roll any die, any count, and keep the log between rolls.</span></span></a></li></ul></div>",
+      "css": ".ds-dms-panel { color: #2a2010; font-family: 'Bookinsanity', Georgia, serif; } .ds-dms-panel-title { display: flex; align-items: baseline; gap: 0.625rem; margin: 0; font-family: Cinzel, 'Bookinsanity', Georgia, serif; font-size: 1.75rem; font-weight: 700; line-height: 1.1; color: #58180d; } .ds-dms-panel-numeral { color: #c68000; } .ds-dms-panel-rule { flex: 1; align-self: center; min-width: 1rem; height: 2px; background: #c9ad6a; } .ds-dms-panel-standfirst { margin: 0.5rem 0 1rem; font-size: 1rem; line-height: 1.5; color: #605552; font-style: italic; } .ds-dms-entries { list-style: none; margin: 0; padding: 0; border-top: 1px solid rgb(201 173 106 / 0.42); } .ds-dms-entries > li + li { border-top: 1px solid rgb(201 173 106 / 0.42); } .ds-dms-tool { position: relative; padding: 0.5rem 0.75rem 0.75rem; border: 1px solid #c9ad6a; border-radius: 8px; background: #f8f6f5; box-shadow: 0 1px 2px 0 rgb(0 0 0 / 0.05); } .ds-dms-tool::before { content: ''; position: absolute; inset-inline: -1px; top: -1px; height: 3px; border-radius: 8px 8px 0 0; background: #58180d; } .ds-dms-entry { display: grid; grid-template-columns: 1.25rem 1.5rem minmax(0, 1fr); align-items: start; gap: 0 0.5rem; min-height: 2.75rem; padding: 0.75rem 0.5rem 0.875rem; border-radius: 8px; color: inherit; text-decoration: none; } .ds-dms-entry-folio { padding-top: 0.25rem; text-align: right; font-family: 'ScalySans', 'Bookinsanity', Georgia, serif; font-size: 0.8125rem; font-weight: 600; color: #605552; font-variant-numeric: tabular-nums; } .ds-dms-entry-icon { display: inline-flex; align-items: center; justify-content: center; width: 1.5rem; height: 1.5rem; color: #605552; } .ds-dms-entry-text { display: flex; flex-direction: column; gap: 0.125rem; min-width: 0; } .ds-dms-entry-top { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0.125rem 0.5rem; } .ds-dms-entry-name { font-family: Cinzel, 'Bookinsanity', Georgia, serif; font-size: 1.25rem; font-weight: 600; line-height: 1.25; color: #58180d; text-decoration: underline; text-decoration-color: rgb(201 173 106 / 0.42); text-decoration-thickness: 1px; text-underline-offset: 3px; } .ds-dms-entry-cue { padding: 0.125rem 0.4375rem; border: 1px solid rgb(201 173 106 / 0.42); border-radius: 999px; font-family: 'ScalySans', 'Bookinsanity', Georgia, serif; font-size: 0.6875rem; font-weight: 500; letter-spacing: 0.04em; text-transform: uppercase; color: #605552; white-space: nowrap; } .ds-dms-entry-desc { font-size: 1rem; line-height: 1.5; color: #605552; } @media (hover: hover) { .ds-dms-entry:hover { background: #f1eceb; } .ds-dms-tool .ds-dms-entry:hover { background: #f1eceb; } .ds-dms-entry:hover .ds-dms-entry-name { text-decoration-color: #c68000; } .ds-dms-entry:hover .ds-dms-entry-icon { color: #c68000; } } .ds-dms-entry:focus-visible { outline: 2px solid #697066; outline-offset: -2px; background: #f1eceb; }"
+    },
+    {
+      "name": "Character Card Section Bar",
+      "kind": "custom",
+      "description": "The Character Card's section bar, sitting on the header's own surface and closed by the same 2px gold rule, so identity and navigation read as one band. Zero vertical padding and 8px horizontal inset; entries hold the 44px target by min-height. At medium it is a role=tablist with roving tabindex (panels server-rendered and hidden by x-show); at large it is a nav of anchors and every section is visible, needing no JavaScript. It wraps below 620px of container width rather than scrolling. Selection at medium carries four channels: aria-selected, weight 500 to 600, color Bark 600 to Oxblood (Sap Amber in dark), and a 2px lower marker in the same ink. Dark swaps the surface to Bark 800, the rule to Gold Rule Dark and the selected color to Sap Amber #f7860f; the card header drops the HP plate below 400px of container width.",
+      "html": "<div class=\"ds-card-bar\"><div class=\"ds-char-tabs\" role=\"tablist\" aria-label=\"Character sections\"><button class=\"ds-char-tab\" type=\"button\" role=\"tab\" aria-selected=\"true\">Overview</button><button class=\"ds-char-tab\" type=\"button\" role=\"tab\" aria-selected=\"false\" tabindex=\"-1\">Skills</button><button class=\"ds-char-tab\" type=\"button\" role=\"tab\" aria-selected=\"false\" tabindex=\"-1\">Spellcasting</button></div></div>",
+      "css": ".ds-card-bar { container-type: inline-size; } .ds-char-tabs { display: flex; flex-wrap: nowrap; align-items: stretch; gap: 2px; padding: 0 8px; background: #f8f6f5; border-bottom: 2px solid #c9ad6a; font-family: 'ScalySans', 'Bookinsanity', Georgia, serif; } @container (max-width: 620px) { .ds-char-tabs { flex-wrap: wrap; } } .ds-char-tab { position: relative; display: inline-flex; align-items: center; min-height: 44px; padding: 0 8px; border: 0; border-radius: 0; background: transparent; color: #605552; font: inherit; font-size: 0.6875rem; font-weight: 500; line-height: 1.4; letter-spacing: 0.04em; text-transform: uppercase; text-decoration: none; cursor: pointer; transition: color 150ms ease, background-color 150ms ease; } @media (hover: hover) { .ds-char-tab:hover { background: #f1eceb; color: #2a2010; } } .ds-char-tab:active { background: #f1eceb; color: #2a2010; } .ds-char-tab:focus-visible { outline: 2px solid #1b1716; outline-offset: -2px; } .ds-char-tab[aria-selected='true'] { font-weight: 600; color: #58180d; } .ds-char-tab[aria-selected='true']::after { content: ''; position: absolute; left: 8px; right: 8px; bottom: 0; height: 2px; background: #58180d; }"
     }
   ],
   "narrative": {
     "northStar": "The Golden Forest Grimoire",
-    "overview": "D&D Companion reads as a campaign grimoire kept in a golden forest: warm bark-brown neutrals for surfaces, an amber sap accent that glows like resin, oxblood and gold-leaf headings, and mossy green stripes running through data tables. It is warm, curious, and handcrafted - closer to a shared notebook carried between sessions than to a product dashboard. The mood is set by the three D&D-inflected webfaces: Cinzel's inscriptional capitals for headings, Bookinsanity for prose, and ScalySans for tables and stat blocks.\n\nThe system is deliberately lifted and tactile. Cards sit on soft ambient shadows and rise slightly on hover; stat tiles wear a 3px accent cap like stamped leather; ability scores are cut into arch-topped plates. Nothing floats in a void - every panel feels placed on a table. Density is high but legible: the character Card is built for scanning mid-session, with compact grids, uppercase micro-labels, and monospaced numbers for anything you might add up.\n\nThe implementation still has a seam between two layers, now uneven. The Starlight documentation layer uses the warm bark/moss palette throughout, and the character Card heading has joined it - Cinzel name, gold rule, warm surfaces, correct dark-theme inversion. The Card *body* has since joined it: the `gray` scale is redefined onto the bark ramp in `@theme`, so the vitals and ability tiles, the tag chips, and the tool-page focus rings are all warm. The heading remains the reference implementation.",
+    "overview": "D&D Companion reads as a campaign grimoire kept in a golden forest: warm bark-brown neutrals for surfaces, an amber sap accent that glows like resin, oxblood and gold-leaf headings, and mossy green stripes running through data tables. It is warm, curious, and handcrafted - closer to a shared notebook carried between sessions than to a product dashboard. The mood is set by the three D&D-inflected webfaces: Cinzel's inscriptional capitals for headings, Bookinsanity for prose, and ScalySans for blockquotes, tables and stat blocks.\n\nThe system is deliberately lifted and tactile. Cards sit on soft ambient shadows and rise slightly on hover; stat tiles wear a 3px accent cap like stamped leather; ability scores are cut into arch-topped plates. Nothing floats in a void - every panel feels placed on a table. Density is high but legible: the character Card is built for scanning mid-session, with compact grids, uppercase micro-labels, and monospaced numbers for anything you might add up.\n\nThe implementation still has a seam between two layers, now uneven. The Starlight documentation layer uses the warm bark/moss palette throughout, and the character Card heading has joined it - Cinzel name, gold rule, warm surfaces, correct dark-theme inversion. The Card *body* has since joined it: the `gray` scale is redefined onto the bark ramp in `@theme`, so the vitals and ability tiles, the tag chips, and the tool-page focus rings are all warm. The heading remains the reference implementation.",
     "keyCharacteristics": [
       "Warm bark neutrals and an amber \"sap\" accent; oxblood (light) and gold (dark) for headings.",
-      "Inscriptional Cinzel headings over a readable serif body; ScalySans for tabular data.",
+      "Inscriptional Cinzel headings over a readable serif body; ScalySans for quoted rules and tabular data.",
       "Lifted, tactile surfaces: ambient card shadows, hover lift, 3px accent caps, arch-topped tiles.",
       "High-density stat blocks with uppercase micro-labels and monospaced numerals.",
       "A single warm palette intended to unify docs and interactive islands."
@@ -641,7 +803,12 @@
     "rules": [
       {
         "name": "The Warm-Only Rule",
-        "body": "No cool blue-gray, electric purple, or cyan enters the system. Neutrals are warm browns. The `gray` scale is now bark, the tool-input focus rings and the feat-tier chips are on the accent and the moss/bark ramps, and the admonition palette has been pulled onto the bark/moss/gold/oxblood ramps. There is no remaining named drift; `tailwind.test.ts` fails on any cool utility class or blue-dominant hex in a component or page. Admonitions set both `--sl-color-asides-border` and `--sl-color-asides-text-accent`; Starlight's own defaults for both are cool.",
+        "body": "No cool blue-gray, electric purple, or cyan enters the system. Neutrals are warm browns. The `gray` scale is now bark, the tool-input focus rings and the feat-tier seals are on the moss/gold/oxblood ramps, and the admonition palette has been pulled onto the bark/moss/gold/oxblood ramps. There is no remaining named drift; `tailwind.test.ts` fails on any cool utility class or blue-dominant hex in a component or page, and the Feat Explorer's own surface test additionally fails on *any* hex, warm or not, because that surface is not permitted a private value at all. Admonitions set both `--sl-color-asides-border` and `--sl-color-asides-text-accent`; Starlight's own defaults for both are cool.",
+        "section": "colors"
+      },
+      {
+        "name": "Specificity over order for third-party overrides",
+        "body": "Starlight declares `--sl-color-asides-text-accent` on the same bare class our rules target, later in its stylesheet. At equal specificity the later declaration wins, so an override there is silently dead. The light admonition rules therefore carry a `:root` prefix to outrank it - the dark rules were already specific enough via `:root[data-theme='dark']`. Asserted in `tailwind.test.ts`.",
         "section": "colors"
       },
       {
@@ -651,7 +818,7 @@
       },
       {
         "name": "The Themed-Surface Rule",
-        "body": "A tool surface is a themed surface, made of the ramps the rest of the system already uses. Every value is a custom property declared once and re-declared under the dark theme selector, so nothing holds one value across both modes. Point Buy's first build kept its paper the same parchment in light and dark, on the reasoning that a physical object should not invert; the result was a panel and a heading that looked identical in both modes and outweighed the page around them. Do not give a tool a private material vocabulary, and do not exempt a surface from the theme because it depicts something. A sheet of paper *depicts* something; a tool surface *is* one.",
+        "body": "A tool surface is a themed surface, made of the ramps the rest of the system already uses. Every value is a custom property declared once and re-declared under the dark theme selector, so nothing holds one value across both modes. Point Buy's first build kept its paper the same parchment in light and dark, on the reasoning that a physical object should not invert; the result was a panel and a heading that looked identical in both modes and outweighed the page around them. Do not exempt a surface from the theme because it depicts something. A sheet of paper *depicts* something; a tool surface *is* one.\n\nA surface may name a **material** - leather, parchment, brass - as long as the material is themed with the rest of the system and its inks come off the existing ramps. What the Point Buy build actually got wrong was a material that was *unthemed*, and that is the half the rule forbids. Naming a material is not permission to name *values*: a surface that paints its own hexes is a second palette wearing the first palette's clothes, and it does not sit beside the tool panels - it argues with them. **Reach a tint with `color-mix()` over a shared token.** That is the idiom, it is what the Ledger Panel already does for its hairline rule, and it is what a tint is for - a tint, not a surface. The Feat Codex Panel took it further than that and is now the Ledger Panel's own material with a larger job: it kept its name and lost the parchment, the mottle, the spine and the ribbon, because a tool surface that has to *argue* for its material is a surface that has already lost. See the Feat Codex Panel below.",
         "section": "colors"
       },
       {
