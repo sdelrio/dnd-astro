@@ -168,10 +168,10 @@ describe('SPEC.md component coverage', () => {
 	});
 
 	it('says a non-Alpine component is non-Alpine rather than leaving it out', () => {
-		// The rulebook spread is the one component that is not an Alpine
-		// registration. Silence about it is the defect this assertion exists to
-		// prevent, so the word has to be there.
-		expect(specSource).toContain('#### Component 5: Rulebook Spread');
+		// The DM screen is the one component that is not an Alpine registration
+		// (it ships no JavaScript at all). Silence about it is the defect this
+		// assertion exists to prevent, so the word has to be there.
+		expect(specSource).toContain('#### Component 5: DM Screen');
 		expect(specSource).toMatch(/Hydration Strategy:\*\* Not Alpine/);
 	});
 

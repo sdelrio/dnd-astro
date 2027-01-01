@@ -138,7 +138,7 @@ src/
     dice-roller/         Dice Roller Alpine.js component
     feats-explorer/      Feat Explorer Alpine.js component
     point-buy/           Point Buy Alpine.js component
-    rulebook-index/      Site index spread the homepage mounts
+    rulebook-index/      Site index DM screen the homepage mounts
     xml-viewer/          XML Character Viewer components (CharSearch, CompactAbilityGrid, LanguagesFeats, PartyView, SavesTable, SectionHeader, SkillsTable, SpellcastingPanel, WeaponsTable, XmlCard)
   content.config.ts      Docs content collection config, loaded by Starlight
   content/

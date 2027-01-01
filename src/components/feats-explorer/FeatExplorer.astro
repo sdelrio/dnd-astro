@@ -221,9 +221,8 @@ import { LEVEL_BUCKETS, UNATTRIBUTED_BOOK } from './feat-filter';
      from the selects and the search field, so an ungated `:hover` here is exactly
      the stale-tint-after-a-tap case the decision was written about. The siblings
      gate theirs - `.pb-step`, `.dr-reroll`, `.r3-chip`, `.rb-entry-link` - and
-     five ungated hover tints still survive elsewhere in the repo (the swap popover
-     buttons in `DiceRoller.astro` and `.rb-panel .rb-entry-link` in
-     `RulebookSpread.astro`), all pre-existing and out of scope here. */
+     ungated hover tints still survive elsewhere in the repo (the swap popover
+     buttons in `DiceRoller.astro`), pre-existing and out of scope here. */
   @media (hover: hover){
     .fx-clear:hover{ color: var(--fx-ink); background: var(--fx-sunk); border-color: var(--fx-rule); }
   }

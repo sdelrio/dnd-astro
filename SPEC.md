@@ -65,7 +65,7 @@ The site ships exactly five interactive components, one directory each under `sr
 
 Four of the five are Alpine components. Their behaviour lives in a `.ts` module beside the `.astro` view, exports a factory, and is registered once in the site-wide entrypoint `src/alpine.ts` as `Alpine.data('<name>', factory)`. The markup then names the registration with a bare `x-data="<name>"` on the component root. No component assigns to `window`, and none declares a `Window` interface. See [ADR-0010](./docs/adr/0010-alpine-data-registration.md) for the decision, and [ADR-0013](./docs/adr/0013-browser-safe-data-module-boundary.md) for the boundary that keeps a browser-bound module from reaching a build-side one.
 
-The fifth, the rulebook spread, is deliberately not an Alpine component, and says so below.
+The fifth, the rulebook screen, is deliberately not an Alpine component and ships no JavaScript at all, and says so below.
 
 Two other files sit directly in `src/components/` and are deliberately **not** among the five. `IconifyIcon.astro` is a pure build-time Astro component covered in its own subsection above. `ThemeProvider.astro` and `ThemeSelect.astro` are Starlight theme overrides injected through the `components` map in `astro.config.mjs`; they are site chrome rather than tool content, they own a small inline script each, and no `x-data` scope is registered for them. They are listed in the file tree below so the tree stays accurate, and they are named here so their absence from the inventory reads as a decision rather than an oversight.
 
@@ -113,13 +113,14 @@ Two other files sit directly in `src/components/` and are deliberately **not** a
   4. The JSON is written to `src/generated/characters.json` and is read by every consumer through the single typed entry point `src/utils/generated-characters.ts`, so the shapes cannot drift apart. The parser itself is a build-side module, which is why a browser-bound module in this directory may not import it (see [ADR-0013](./docs/adr/0013-browser-safe-data-module-boundary.md)).
   5. Alpine.js handles client-side display-mode toggles and interactive filtering.
 
-#### Component 5: Rulebook Spread (Site Index)
+#### Component 5: DM Screen (Site Index)
 * **File Location:** `src/components/rulebook-index/`
-  * `RulebookSpread.astro` - the view, and the one scroll listener it owns
+  * `DmScreen.astro` - the view, with no script of its own
   * `rulebook-parts.ts` - the content model: three parts, each with a stable folio per entry
-* **Hydration Strategy:** Not Alpine, and not by omission. This is the site's only component that carries a scoped `<script>` of its own rather than an `Alpine.data` registration, and the choice is what keeps it the cheapest page on the site: one scroll listener, one `requestAnimationFrame`, and two property writes, with no Alpine scope and no framework runtime involved. The behaviour is not importable and so is not unit tested, which is the trade ADR-0010 makes for a component whose whole client cost is a progress readout. Any expansion past that should be a migration to a registered component, not a second embedded script.
-* **Mechanics:** The index is set as an open rulebook spread: two printed leaves (House Rules, Reference) and one raised tools panel, with a gutter between them. The gutter reports where the reader is - the current part's Roman numeral and the sheet's scroll fraction as a custom property - and CSS crossfades the numeral and scales the fill. Positions come from `offsetTop` rather than `getBoundingClientRect`, because the gutter is `position: sticky` and a rect would lie. There is deliberately no entrance animation: on an index, a row that has not appeared yet is a row the reader thinks is missing.
-* **Events:** `scroll` and `resize` listeners, both passive, both funnelled through a single `requestAnimationFrame`. No `x-data`, no `x-show`, no `x-for`.
+  * `cue-labels.ts` - the cue copy shared by the entries
+* **Hydration Strategy:** Not Alpine, and not by omission. This component ships no JavaScript at all: no `<script>`, no `Alpine.data` registration, no scroll or resize listener, and no framework runtime. Everything on the page is build-time HTML and CSS; the geometry is the idea and the only interaction is a CSS-only entry hover. Any expansion past that should be a migration to a registered component, not an embedded script.
+* **Mechanics:** The index stands as a folding DM screen: three panels side by side from `64rem`, one part each, divided by 2px gold fold rules and bounded top and bottom by a 2px gold rule. Below `64rem` the screen folds down into three stacked panels with a horizontal 2px fold rule between them. Each panel heading puts the Roman numeral inside the title on its own baseline, closed by the one 2px rule. Entries are printed contents rows separated by hairlines, never cards; the third panel keeps the page's one raised Tool Panel, with its heading outside the box. The base strip below the screen carries the colophon and the folio legend. There is deliberately no entrance animation: on an index, a row that has not appeared yet is a row the reader thinks is missing.
+* **Events:** None. No `x-data`, no `x-show`, no `x-for`, no listeners.
 
 ---
 
@@ -148,7 +149,7 @@ Agents executing changes in this repository must maintain the following file sys
 │   │   ├── dice-roller/             # Alpine.js component for RNG and sheet generation
 │   │   ├── feats-explorer/          # Alpine.js component for advanced lookup tables
 │   │   ├── point-buy/               # Alpine.js component for the 27-point pool calculator
-│   │   ├── rulebook-index/          # Site index, set as a spread; no Alpine, one scroll script
+│   │   ├── rulebook-index/          # Site index, set as a DM screen; no Alpine, no script
 │   │   └── xml-viewer/              # Alpine.js component for character presentation
 │   ├── generated/
 │   │   └── characters.json          # Generated artifact (gitignored): build-hook output from the .xml sheets
@@ -195,10 +196,10 @@ Five of the paths above are load-bearing in a way that is easy to mistake for in
 1. **Keep Alpine.js Scopes Isolated:** Each component must define its own `x-data` scope. Never nest Alpine.js components in ways that cause scope leakage or variable shadowing.
 2. **Prevent Hydration Mismatch:** Ensure that data injected into Astro components from static frontmatter matches exactly between server-side pre-rendering and client-side Alpine.js activation.
 3. **No Direct DOM Mutations:** Let Alpine.js control reactive state and DOM updates. For Starlight documentation pages, rely strictly on declarative HTML attributes.
-4. **Enforce Component Splitting:** Do not cluster the five systems into a single monolithic bundle. Treat the Dice Roller, Feat Matrix, Point Buy Calculator, XML Viewer and Rulebook Spread as strictly separate components.
+4. **Enforce Component Splitting:** Do not cluster the five systems into a single monolithic bundle. Treat the Dice Roller, Feat Matrix, Point Buy Calculator, XML Viewer and DM Screen as strictly separate components.
 5. **New Interactive Component Checklist:** A sixth component is a directory under `src/components/` plus a line in this section. To be complete it needs:
    1. A `.ts` module beside the `.astro` view, exporting a factory that returns every helper the template's expressions call.
-   2. An `Alpine.data('<name>', factory)` registration in `src/alpine.ts`, and a bare `x-data="<name>"` on the component root. The one exception is the Rulebook Spread, which is not an Alpine component, and it is documented as such in section 3.
+   2. An `Alpine.data('<name>', factory)` registration in `src/alpine.ts`, and a bare `x-data="<name>"` on the component root. The one exception is the DM Screen, which is not an Alpine component and ships no script at all, and it is documented as such in section 3.
    3. A runtime test through `src/test-utils/alpine-dom.ts`. Per ADR-0010 a new component is expected to arrive with one: an Alpine expression is a string, and only running it catches a broken one.
    4. No `window` assignment, and no import edge from a browser-bound module into a build-side one (ADR-0013).
 

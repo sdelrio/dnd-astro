@@ -1,0 +1,354 @@
+---
+/**
+ * The site index, set as a DM screen.
+ *
+ * The index stands as a folding DM screen: three panels side by side on a wide
+ * screen, joined by 2px fold rules, with the whole screen bounded by a gold
+ * rule top and bottom. Each panel is one part. The tools keep the raised Tool
+ * Panel inside the third panel, so the screen itself stays printed paper while
+ * the instruments remain the one raised surface.
+ *
+ * On a narrow screen the screen folds down: the panels stack in reading order
+ * and the fold rule becomes the horizontal 2px divider between them. No
+ * script, no motion beyond the entry hover; the geometry is the idea.
+ */
+import IconifyIcon from '../IconifyIcon.astro';
+import { rulebookParts } from './rulebook-parts';
+import { CUE_LABEL } from './cue-labels';
+
+const tools = rulebookParts[2];
+---
+
+<div class="not-content dms" data-dms>
+	<div class="dms-screen">
+		{
+			rulebookParts.map((part) => (
+				<section
+					class:list={['dms-panel', { 'dms-panel--tools': part === tools }]}
+					id={`dms-part-${part.numeral}`}
+					aria-labelledby={`dms-heading-${part.numeral}`}
+				>
+					<header class="dms-panel-head">
+						<h2 class="dms-panel-title" id={`dms-heading-${part.numeral}`}>
+							<span class="dms-panel-numeral">{part.numeral}</span>
+							<span class="dms-panel-name">{part.title}</span>
+							<span class="dms-panel-rule" aria-hidden="true"></span>
+						</h2>
+						<p class="dms-panel-standfirst">{part.standfirst}</p>
+					</header>
+
+					<ul class:list={['dms-entries', { 'dms-tool': part === tools }]}>
+						{part.entries.map((entry) => (
+							<li>
+								<a class="dms-entry" href={entry.href}>
+									<span class="dms-entry-folio">{entry.folio}</span>
+									<span class="dms-entry-icon">
+										<IconifyIcon icon={entry.icon} width="1.25em" />
+									</span>
+									<span class="dms-entry-text">
+										<span class="dms-entry-top">
+											<span class="dms-entry-name">{entry.title}</span>
+											<span class="dms-entry-cue">{CUE_LABEL[entry.cue]}</span>
+										</span>
+										<span class="dms-entry-desc">{entry.description}</span>
+									</span>
+								</a>
+							</li>
+						))}
+					</ul>
+				</section>
+			))
+		}
+	</div>
+
+	<div class="dms-base">
+		<p class="dms-colophon">
+			This page centralizes Dungeons &amp; Dragons house custom rules, balance patches, and
+			essential mechanics. It serves as a comprehensive reference to ensure consistency and streamline
+			tabletop gameplay.
+		</p>
+		<p class="dms-legend">Every entry carries a number from 1 to 15.</p>
+	</div>
+</div>
+
+<style>
+	.dms {
+		--dms-rule: color-mix(in srgb, var(--color-gold-rule) 42%, transparent);
+		--dms-rule-strong: var(--color-gold-rule);
+		--dms-ink-soft: var(--color-bark-600);
+		--dms-heading: var(--color-oxblood);
+		--dms-accent: var(--color-oxblood);
+		--dms-tint: var(--color-bark-100);
+		--dms-tint-strong: var(--color-bark-200);
+
+		position: relative;
+		left: 50%;
+		transform: translateX(-50%);
+		width: min(78rem, calc(100vw - 2.5rem));
+	}
+
+	/* Phone first: the screen folds down into three stacked panels. */
+	.dms-screen {
+		display: grid;
+		grid-template-columns: minmax(0, 1fr);
+	}
+
+	.dms-panel {
+		min-width: 0;
+	}
+
+	.dms-panel + .dms-panel {
+		margin-top: 2.75rem;
+		padding-top: 2rem;
+		border-top: 2px solid var(--dms-rule-strong);
+	}
+
+	/* --- Panel headings ------------------------------------------------------
+	   Numeral inside the title on its own baseline, closed by the one 2px rule.
+	   ------------------------------------------------------------------------ */
+	.dms-panel-title {
+		display: flex;
+		align-items: baseline;
+		gap: 0.625rem;
+		margin: 0;
+		font-family: var(--sl-font-heading);
+		font-size: 1.75rem;
+		font-weight: 700;
+		line-height: 1.1;
+		letter-spacing: 0;
+		color: var(--dms-heading);
+		text-wrap: balance;
+	}
+
+	.dms-panel-numeral {
+		color: var(--color-gold);
+	}
+
+	.dms-panel-rule {
+		flex: 1;
+		align-self: center;
+		min-width: 1rem;
+		height: 2px;
+		background: var(--dms-rule-strong);
+	}
+
+	.dms-panel-standfirst {
+		margin: 0.5rem 0 1rem;
+		font-size: 1rem;
+		font-style: italic;
+		color: var(--dms-ink-soft);
+		text-wrap: pretty;
+	}
+
+	/* --- Reference rows: the chart on each panel ----------------------------- */
+	.dms-entries {
+		list-style: none;
+		margin: 0;
+		padding: 0;
+		border-top: 1px solid var(--dms-rule);
+	}
+
+	.dms-entries > li + li {
+		border-top: 1px solid var(--dms-rule);
+	}
+
+	.dms-entry {
+		display: grid;
+		grid-template-columns: 1.25rem 1.5rem minmax(0, 1fr);
+		align-items: start;
+		gap: 0 0.5rem;
+		min-height: 2.75rem;
+		padding: 0.75rem 0.5rem 0.875rem;
+		border-radius: 8px;
+		color: inherit;
+		text-decoration: none;
+		transition: background-color 150ms ease-out;
+	}
+
+	.dms-entry-folio {
+		grid-column: 1;
+		grid-row: 1;
+		padding-top: 0.25rem;
+		font-family: var(--sl-font-table);
+		font-size: 0.8125rem;
+		font-weight: 600;
+		font-variant-numeric: tabular-nums;
+		text-align: right;
+		color: var(--dms-ink-soft);
+	}
+
+	.dms-entry-icon {
+		grid-column: 2;
+		grid-row: 1;
+		display: inline-flex;
+		align-items: center;
+		justify-content: center;
+		width: 1.5rem;
+		height: 1.5rem;
+		margin-top: 0.0625rem;
+		color: var(--dms-ink-soft);
+		transition: color 150ms ease-out;
+	}
+
+	.dms-entry-text {
+		grid-column: 3;
+		grid-row: 1;
+		display: flex;
+		flex-direction: column;
+		gap: 0.125rem;
+		min-width: 0;
+	}
+
+	.dms-entry-top {
+		display: flex;
+		flex-wrap: wrap;
+		align-items: baseline;
+		gap: 0.125rem 0.5rem;
+	}
+
+	.dms-entry-name {
+		font-family: var(--sl-font-heading);
+		font-size: 1.25rem;
+		font-weight: 600;
+		line-height: 1.25;
+		color: var(--dms-heading);
+		text-decoration: underline;
+		text-decoration-color: var(--dms-rule);
+		text-decoration-thickness: 1px;
+		text-underline-offset: 3px;
+		transition: text-decoration-color 150ms ease-out;
+	}
+
+	.dms-entry-cue {
+		padding: 0.125rem 0.4375rem;
+		border: 1px solid var(--dms-rule);
+		border-radius: 999px;
+		font-family: var(--sl-font-table);
+		font-size: 0.6875rem;
+		font-weight: 500;
+		letter-spacing: 0.04em;
+		text-transform: uppercase;
+		white-space: nowrap;
+		color: var(--dms-ink-soft);
+	}
+
+	.dms-entry-desc {
+		font-size: 1rem;
+		line-height: 1.5;
+		color: var(--dms-ink-soft);
+		text-wrap: pretty;
+	}
+
+	/* --- The Tool Panel on the third panel ----------------------------------- */
+	.dms-entries.dms-tool {
+		position: relative;
+		padding: 0.5rem 0.75rem 0.75rem;
+		border: 1px solid var(--dms-rule-strong);
+		border-radius: 8px;
+		background: var(--dms-tint);
+		box-shadow: 0 1px 2px 0 rgb(0 0 0 / 0.05);
+	}
+
+	.dms-tool::before {
+		content: '';
+		position: absolute;
+		inset-inline: -1px;
+		top: -1px;
+		height: 3px;
+		border-radius: 8px 8px 0 0;
+		background: var(--dms-accent);
+	}
+
+	/* --- The base strip ------------------------------------------------------- */
+	.dms-base {
+		display: flex;
+		flex-wrap: wrap;
+		justify-content: space-between;
+		align-items: flex-start;
+		gap: 0.75rem 2rem;
+		margin-top: 1.75rem;
+		padding-top: 1rem;
+		border-top: 1px solid var(--dms-rule);
+	}
+
+	.dms-colophon {
+		margin: 0;
+		max-width: 34rem;
+		font-size: 1rem;
+		font-style: italic;
+		color: var(--dms-ink-soft);
+		text-wrap: pretty;
+	}
+
+	.dms-legend {
+		margin: 0;
+		font-family: var(--sl-font-table);
+		font-size: 0.8125rem;
+		letter-spacing: 0.02em;
+		color: var(--dms-ink-soft);
+	}
+
+	@media (hover: hover) {
+		.dms-entry:hover {
+			background: var(--dms-tint);
+		}
+
+		.dms-tool .dms-entry:hover {
+			background: var(--dms-tint-strong);
+		}
+
+		.dms-entry:hover .dms-entry-name {
+			text-decoration-color: var(--color-gold);
+		}
+
+		.dms-entry:hover .dms-entry-icon {
+			color: var(--color-gold);
+		}
+	}
+
+	.dms-entry:focus-visible {
+		outline: 2px solid var(--sl-color-accent);
+		outline-offset: -2px;
+		background: var(--dms-tint);
+	}
+
+	.dms-tool .dms-entry:focus-visible {
+		background: var(--dms-tint-strong);
+	}
+
+	/* --- Wide screen: the screen stands up as three hinged panels ------------ */
+	@media (min-width: 64rem) {
+		.dms-screen {
+			grid-template-columns: repeat(3, minmax(0, 1fr));
+			border-top: 2px solid var(--dms-rule-strong);
+			border-bottom: 2px solid var(--dms-rule-strong);
+		}
+
+		.dms-panel {
+			padding: 2rem 1.75rem;
+		}
+
+		.dms-panel + .dms-panel {
+			margin-top: 0;
+			padding-top: 2rem;
+			border-top: 0;
+			border-left: 2px solid var(--dms-rule-strong);
+		}
+	}
+
+	/* --- Dark theme: one system inverted ------------------------------------- */
+	:root[data-theme='dark'] .dms {
+		--dms-rule: color-mix(in srgb, var(--color-gold-rule-dark) 45%, transparent);
+		--dms-rule-strong: var(--color-gold-rule-dark);
+		--dms-ink-soft: var(--color-bark-400);
+		--dms-heading: var(--color-gold);
+		--dms-accent: var(--color-gold);
+		--dms-tint: var(--color-bark-800);
+		--dms-tint-strong: var(--color-bark-700);
+	}
+
+	:root[data-theme='dark'] .dms-tool {
+		background: var(--color-bark-800);
+		box-shadow: none;
+	}
+</style>
