@@ -101,7 +101,7 @@ describe('FeatExplorer at runtime', () => {
     for (const id of ['fx-ability', 'fx-book', 'fx-level']) {
       const select = harness.window.document.querySelector(`#${id}`) as unknown as HTMLSelectElement;
       expect(select.value, id).toBe('All');
-      expect(select.options, id).toHaveLength(id === 'fx-level' ? 5 : id === 'fx-book' ? 6 : 7);
+      expect(select.options, id).toHaveLength(id === 'fx-level' ? 5 : id === 'fx-book' ? 7 : 7);
     }
   });
 
@@ -310,9 +310,258 @@ describe('the book label, on states the shipped dataset does not contain', () =>
   });
 });
 
+describe('the feat details dialog', () => {
+  beforeEach(() => {
+    // The harness reuses one happy-dom window across tests, so a previous test
+    // that left the dialog open would otherwise leave body overflow locked.
+    harness.window.document.body.style.overflow = '';
+  });
+
+  function dialog(): HTMLDialogElement {
+    return harness.window.document.querySelector('.fx-dialog') as unknown as HTMLDialogElement;
+  }
+
+  function cardButtons(): HTMLElement[] {
+    return [
+      ...harness.window.document.querySelectorAll('.fx-card-open'),
+    ] as unknown as HTMLElement[];
+  }
+
+  async function openCard(index = 0): Promise<HTMLElement> {
+    const button = cardButtons()[index];
+    if (!button) throw new Error(`no card button at ${index}`);
+    button.dispatchEvent(
+      new harness.window.MouseEvent('click', { bubbles: true }) as unknown as Event,
+    );
+    await harness.settle();
+    return button;
+  }
+
+  function closeButton(): HTMLElement {
+    return dialog().querySelector('[data-fx-close]') as unknown as HTMLElement;
+  }
+
+  function prevButton(): HTMLButtonElement {
+    return dialog().querySelector('.fx-dialog-prev') as unknown as HTMLButtonElement;
+  }
+
+  function nextButton(): HTMLButtonElement {
+    return dialog().querySelector('.fx-dialog-next') as unknown as HTMLButtonElement;
+  }
+
+  it('keeps the dialog closed on page load, with card buttons that open it', () => {
+    expect(dialog().open).toBe(false);
+    expect(dialog().hasAttribute('open')).toBe(false);
+    const button = cardButtons()[0];
+    expect(button.tagName).toBe('BUTTON');
+    expect(button.getAttribute('type')).toBe('button');
+    expect(button.getAttribute('aria-haspopup')).toBe('dialog');
+    expect(text(button)).toBe(cardNames()[0]);
+  });
+
+  it('opens a themed dialog with the selected feat metadata, intro, and full rules', async () => {
+    await type('crafter');
+    expect(cardNames()).toEqual(['Crafter']);
+    const trigger = await openCard();
+
+    const open = dialog();
+    expect(open.open).toBe(true);
+    expect(open.getAttribute('aria-labelledby')).toBe('fx-dialog-title');
+    expect(text(open.querySelector('#fx-dialog-title'))).toBe('Crafter');
+    expect(text(open.querySelector('.fx-dialog-tier'))).toBe('Origin');
+    expect(text(open.querySelector('.fx-dialog-level'))).toBe('Level 0');
+    expect(text(open.querySelector('.fx-dialog-book'))).toBe(BOOKS.phb);
+    expect(text(open.querySelector('.fx-dialog-prereq'))).toBe('');
+    expect(open.querySelector('.fx-dialog-prereq')).toBeNull();
+    expect(text(open.querySelector('.fx-dialog-body .fx-none'))).toBe('No ability increase');
+    expect(text(open.querySelector('.fx-dialog-intro'))).toBe('You gain the following benefits.');
+    expect(open.querySelector('.fx-dialog-content')?.innerHTML).toContain('Fast Crafting');
+    expect(open.querySelector('.fx-dialog-content .fx-table-wrap table')).not.toBeNull();
+    expect(text(open.querySelector('.fx-dialog-position'))).toBe('1 of 1');
+    expect(prevButton().disabled).toBe(true);
+    expect(nextButton().disabled).toBe(true);
+
+    // Focus moved into the dialog and background scroll is locked.
+    const active = harness.window.document.activeElement;
+    expect(active).toBe(closeButton());
+    expect(open.contains(active as unknown as Node)).toBe(true);
+    expect(harness.window.document.body.style.overflow).toBe('hidden');
+    expect(trigger).toBe(cardButtons()[0]);
+  });
+
+  it('renders a custom intro, false and empty intros, prerequisites, and ability chips', async () => {
+    await type('active alchemy');
+    await openCard();
+    expect(text(dialog().querySelector('.fx-dialog-intro'))).toBe(
+      "You gain proficiency on Alchemist's Tools.",
+    );
+    expect(
+      [...dialog().querySelectorAll('.fx-dialog-body .fx-chip')].map((el) => text(el)),
+    ).toEqual(['Wisdom', 'Intelligence']);
+    expect(text(dialog().querySelector('.fx-dialog-level'))).toBe('Level 4');
+    expect(text(dialog().querySelector('.fx-dialog-tier'))).toBe('General');
+    expect(text(dialog().querySelector('.fx-dialog-book'))).toBe(BOOKS.echh);
+    await click('.fx-dialog-close');
+
+    await type('actor');
+    await openCard();
+    expect(text(dialog().querySelector('.fx-dialog-prereq'))).toBe('Requires Charisma 13+');
+    expect(
+      [...dialog().querySelectorAll('.fx-dialog-body .fx-chip')].map((el) => text(el)),
+    ).toEqual(['Charisma']);
+    await click('.fx-dialog-close');
+
+    await type('savage attacker');
+    await openCard();
+    expect(dialog().querySelector('.fx-dialog-intro')).toBeNull();
+    await click('.fx-dialog-close');
+
+    await type('boon of the true caster');
+    await openCard();
+    expect(dialog().querySelector('.fx-dialog-intro')).toBeNull();
+  });
+
+  it('moves Prev and Next through the filtered list, disables at the ends, and announces', async () => {
+    await pick('fx-book', 'au');
+    const expected = FEATS.filter((feat) => feat.book === 'au');
+    expect(cardNames()).toEqual(expected.map((feat) => feat.name));
+
+    await openCard(1);
+    expect(text(dialog().querySelector('#fx-dialog-title'))).toBe(expected[1].name);
+    expect(text(dialog().querySelector('.fx-dialog-position'))).toBe(
+      `2 of ${expected.length}`,
+    );
+    expect(text(dialog().querySelector('.fx-dialog-status'))).toBe(
+      `Feat 2 of ${expected.length}: ${expected[1].name}`,
+    );
+    expect(prevButton().disabled).toBe(false);
+    expect(nextButton().disabled).toBe(false);
+
+    nextButton().focus();
+    nextButton().dispatchEvent(
+      new harness.window.MouseEvent('click', { bubbles: true }) as unknown as Event,
+    );
+    await harness.settle();
+    expect(text(dialog().querySelector('#fx-dialog-title'))).toBe(expected[2].name);
+    expect(text(dialog().querySelector('.fx-dialog-position'))).toBe(
+      `3 of ${expected.length}`,
+    );
+    expect(text(dialog().querySelector('.fx-dialog-status'))).toBe(
+      `Feat 3 of ${expected.length}: ${expected[2].name}`,
+    );
+
+    // Walk to the last feat: Next becomes disabled and focus moves to Prev.
+    for (let index = 2; index < expected.length - 1; index += 1) {
+      nextButton().focus();
+      nextButton().dispatchEvent(
+        new harness.window.MouseEvent('click', { bubbles: true }) as unknown as Event,
+      );
+      await harness.settle();
+    }
+    expect(text(dialog().querySelector('#fx-dialog-title'))).toBe(
+      expected[expected.length - 1].name,
+    );
+    expect(nextButton().disabled).toBe(true);
+    expect(prevButton().disabled).toBe(false);
+    expect(harness.window.document.activeElement).toBe(prevButton());
+
+    // Walk back to the first feat: Prev becomes disabled and focus moves to Next.
+    for (let index = expected.length - 1; index > 0; index -= 1) {
+      prevButton().focus();
+      prevButton().dispatchEvent(
+        new harness.window.MouseEvent('click', { bubbles: true }) as unknown as Event,
+      );
+      await harness.settle();
+    }
+    expect(text(dialog().querySelector('#fx-dialog-title'))).toBe(expected[0].name);
+    expect(prevButton().disabled).toBe(true);
+    expect(nextButton().disabled).toBe(false);
+    expect(harness.window.document.activeElement).toBe(nextButton());
+  });
+
+  it('closes with the close button, restores focus and scroll, and keeps filters on reopen', async () => {
+    await pick('fx-book', 'au');
+    const expected = FEATS.filter((feat) => feat.book === 'au');
+    harness.window.document.body.style.overflow = 'scroll';
+    const trigger = await openCard(0);
+    expect(harness.window.document.body.style.overflow).toBe('hidden');
+
+    closeButton().dispatchEvent(
+      new harness.window.MouseEvent('click', { bubbles: true }) as unknown as Event,
+    );
+    await harness.settle();
+    expect(dialog().open).toBe(false);
+    expect(harness.window.document.activeElement).toBe(trigger);
+    expect(harness.window.document.body.style.overflow).toBe('scroll');
+
+    // Filters and results survive the close.
+    expect(cardNames()).toEqual(expected.map((feat) => feat.name));
+    await openCard(0);
+    expect(text(dialog().querySelector('.fx-dialog-position'))).toBe(
+      `1 of ${expected.length}`,
+    );
+  });
+
+  it('closes on the native cancel path (Escape) and restores scroll and focus', async () => {
+    const trigger = await openCard(0);
+    expect(dialog().open).toBe(true);
+    dialog().dispatchEvent(
+      new harness.window.Event('cancel', { bubbles: true, cancelable: true }) as unknown as Event,
+    );
+    await harness.settle();
+    expect(dialog().open).toBe(false);
+    expect(harness.window.document.activeElement).toBe(trigger);
+    expect(harness.window.document.body.style.overflow).toBe('');
+  });
+
+  it('closes on a synthetic Escape keydown and restores scroll and focus', async () => {
+    const trigger = await openCard(0);
+    expect(dialog().open).toBe(true);
+    dialog().dispatchEvent(
+      new harness.window.KeyboardEvent('keydown', {
+        key: 'Escape',
+        bubbles: true,
+      }) as unknown as Event,
+    );
+    await harness.settle();
+    expect(dialog().open).toBe(false);
+    expect(harness.window.document.activeElement).toBe(trigger);
+    expect(harness.window.document.body.style.overflow).toBe('');
+  });
+
+  it('closes on a backdrop click but not on a click inside the panel', async () => {
+    await openCard(0);
+    const panel = dialog().querySelector('.fx-dialog-panel') as unknown as HTMLElement;
+    panel.dispatchEvent(
+      new harness.window.MouseEvent('click', { bubbles: true }) as unknown as Event,
+    );
+    await harness.settle();
+    expect(dialog().open).toBe(true);
+
+    const content = dialog().querySelector('.fx-dialog-content') as unknown as HTMLElement;
+    content.dispatchEvent(
+      new harness.window.MouseEvent('click', { bubbles: true }) as unknown as Event,
+    );
+    await harness.settle();
+    expect(dialog().open).toBe(true);
+
+    dialog().dispatchEvent(
+      new harness.window.MouseEvent('click', { bubbles: true }) as unknown as Event,
+    );
+    await harness.settle();
+    expect(dialog().open).toBe(false);
+  });
+
+  it('has nothing to open when filters leave zero cards', async () => {
+    await type('zzzznotafeat');
+    expect(cardButtons()).toHaveLength(0);
+    expect(dialog().open).toBe(false);
+  });
+});
+
 describe('the dataset arrives as its own chunk, not inside the page', () => {
   // #387. The component used to hold the dataset through a static import, which
-  // put all 219 records into the Alpine entrypoint - the bundle injected into
+  // put all 248 records into the Alpine entrypoint - the bundle injected into
   // every page on the site. These are the tests that pin the replacement shape.
 
   it('loads the whole generated dataset into a component that was given none', async () => {

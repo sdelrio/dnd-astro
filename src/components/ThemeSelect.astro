@@ -20,6 +20,8 @@ import Select from '@astrojs/starlight/components/Select.astro';
 </script>
 
 <script>
+  declare const StarlightThemeProvider: { updatePickers: (theme?: string) => void };
+
   type Theme = 'auto' | 'dark' | 'light';
 
   const storageKey = 'starlight-theme';

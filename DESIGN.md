@@ -387,7 +387,7 @@ Corners are gently rounded and occasionally arched. Cards, buttons, inputs, and 
 - **Focus ring:** Never the same value as the control it outlines, in either theme. Bark-black `#1b1716` in light, bark-100 `#f8f6f5` in dark - 5.50:1 and 3.00:1 against the gold fill. An accent-coloured ring on an accent-filled button is invisible at 1.00:1, and gold-rule on gold is only 1.49:1.
 
 ### Chips
-- **Style:** `rounded-full` pills. **Role chips** carry a light and a dark hue step (`ROLE_CONFIG` in `party-roster.ts`) exposed as the `--role-light` / `--role-dark` custom properties. The hue is used **only** for a 14% background tint and the border; the label text stays bark (`#605552` light, `#c7c0be` dark) and clears 4.5:1 in both themes. Tinting with the hue *and* colouring the text with the same hue cannot reach 4.5:1 - a saturated colour on a tint of itself is too light. Non-role chips use pale gray fill with gray text at `text-xs`. The Feat Explorer's Origin / General / Epic Boon tiers are **not** chips on this surface - they are the wax-seal medallion on a catalogue card (Feat Codex Panel below). A tier chip in the corner of every one of 219 cards is the tile-wall tic the Codex was chosen to refuse.
+- **Style:** `rounded-full` pills. **Role chips** carry a light and a dark hue step (`ROLE_CONFIG` in `party-roster.ts`) exposed as the `--role-light` / `--role-dark` custom properties. The hue is used **only** for a 14% background tint and the border; the label text stays bark (`#605552` light, `#c7c0be` dark) and clears 4.5:1 in both themes. Tinting with the hue *and* colouring the text with the same hue cannot reach 4.5:1 - a saturated colour on a tint of itself is too light. Non-role chips use pale gray fill with gray text at `text-xs`. The Feat Explorer's Origin / General / Epic Boon tiers are **not** chips on this surface - they are the wax-seal medallion on a catalogue card (Feat Codex Panel below). A tier chip in the corner of every one of 248 cards is the tile-wall tic the Codex was chosen to refuse.
 - **State:** Role filter chips are outlined when inactive (gray fill, subtle hover) and filled with the role hue when active; selection is also carried by `aria-pressed` and font weight, never by colour alone. A horizontal 1-3 dot marker denotes proficiency tiers.
 - **Pointer feedback:** Hover tints sit inside `@media (hover: hover)`, because `:hover` sticks after a tap on iOS and never fires for a stylus. Press feedback is deliberately **ungated**, and chip spacing widens under `@media (any-pointer: coarse)` rather than `pointer: coarse`. `hover` and `pointer` describe the *primary* pointing device, so a touchscreen laptop reports `hover: hover` and `pointer: fine` and its digitizer shows up only in the `any-*` features; gating the press or the gap on the non-`any` forms silently excludes exactly that device. See [ADR-0009](docs/adr/0009-phone-first-grids-and-touch-targets.md).
 
@@ -505,7 +505,7 @@ oversight, and it is named in the token block above as its own entry
 `tool-panel`. The reason is the job: the Ledger Panel holds six ability lines and
 a foot, and 16px puts that content one step inside the rule, which is what you
 want when the panel is a frame around a small amount of writing. This one holds
-219 entries on a grid, and at 16px the outer column of cards sat close enough to
+248 entries on a grid, and at 16px the outer column of cards sat close enough to
 the 1px Gold Rule that the panel read as a border wrapped around the grid rather
 than as a panel the grid sits inside. The extra 8-12px is the gutter that makes
 the last column read as a column, and it is symmetric on both sides and in both
@@ -535,7 +535,7 @@ declared, because a defined-but-unused token is a claim nothing backs up, and an
 undefined one silently drops the declaration that used it.
 
 The head's own copy stopped pretending earlier and still has: the count is
-`219 of 219 feats on this sheet`, not a folio, because folio is the bindery's
+`248 of 248 feats on this sheet`, not a folio, because folio is the bindery's
 word. The entries are **catalogue cards** on
 `repeat(auto-fill, minmax(min(100%, 17rem), 1fr))`, so the count per row is a
 consequence of the measure and the track never sets a floor the container cannot
@@ -595,22 +595,45 @@ reading `EB covers Level 19 and Level 21`, in visible text beside the key, using
 the filter's own option labels. A key that names a tier without naming its
 scope is a key that can mislead, and the general rule is that a legend on this
 site states what the mark covers, not only what it is called. `category` cannot
-be the answer: it carries only `Origin` and `General` across all 219 records, so
+be the answer: it carries only `Origin` and `General` across all 248 records, so
 it cannot express the third tier at all.
 
 **The card edge is the full Gold Rule, not the panel's hairline.** At the 42%
 hairline the fill step alone is about 1.06:1 in light - Bark 200 on Bark 100 -
-so all 219 cards were held by a faint outline and read as one wash rather than as
+so all 248 cards were held by a faint outline and read as one wash rather than as
 entries. The user chose the stronger edge, in both themes. It is still 1px, so
 the **2px head rule and the 3px cap remain the only structural cues** on the
 surface: strengthening a border is not permitted to promote it to a cue, and a
-wall of 219 edges does not out-shout two bars. That ordering is the whole
+wall of 248 edges does not out-shout two bars. That ordering is the whole
 reason the cap and the head rule exist on a surface this size.
 
 **The count is announced once.** It was a `role="status" aria-live="polite"`
 region in the head *and* another one on the bar below, both saying the same
 number, so a screen reader announced the count twice on every filter change. The
-head line is the one that survived; the bar and its copy are gone.
+head line is the one that survived; the bar and its copy are gone. The feat
+details dialog adds a second polite status region, but the two never announce
+the same action: the count line changes when a filter changes, and the modal's
+sr-only status changes when the dialog opens or Prev/Next moves through the
+fixed filtered list. Neither action updates the other region.
+
+**The feat details modal is the same Tool Panel material at dialog scale.** The
+dialog element itself is transparent and unpadded so its inner panel carries the
+surface, border, 8px radius and 3px Oxblood/Gold Leaf cap and the padding; only
+a click whose target is the dialog itself is a backdrop click. The panel is a
+flex column with a fixed header and footer around a single scrolling body, so
+the title, close button, Prev/Next controls and position readout stay reachable
+while long rules text scrolls. It reuses the existing `--fx-*` surfaces,
+borders, rules, fonts and chips in both themes with no new palette or private
+hex, and its backdrop is a color-mix over `--color-bark-black`. Tables in the
+generated rules content sit inside `.fx-table-wrap`, which owns the horizontal
+scroll at 320px, and long runs wrap. The card keeps its `<article>` and heading
+hierarchy and gains a real button inside the `h3` whose pseudo-element stretches
+the hit area and focus ring over the whole card; hover is gated on
+`@media (hover: hover)`, press feedback is ungated, the card floor stays 44px,
+and transitions are removed under `prefers-reduced-motion`. The dialog marks
+the active feat's position, disables Prev at the first entry and Next at the
+last without wrapping, returns focus to the triggering card on close, and locks
+background scroll until the previous `body` overflow is restored.
 
 
 ### Navigation

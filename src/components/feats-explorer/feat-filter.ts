@@ -3,6 +3,9 @@ export interface Feat {
   level: number;
   book?: string;
   abilityIncrease?: readonly string[];
+  prerequisite?: string;
+  youGain?: boolean | string;
+  contentHtml: string;
 }
 
 export interface FeatFilterState {
@@ -14,7 +17,7 @@ export interface FeatFilterState {
 
 /**
  * The book filter's value for a feat that names no book. The dataset carries
- * such feats - ten of the 219 - and before this constant existed no named book
+ * such feats - ten of the 248 - and before this constant existed no named book
  * option could return them, so picking any book dropped them for good. The
  * value doubles as the option's label because the two are the same word on
  * purpose: a reader chooses the bucket by the name the card's footer prints.

@@ -106,9 +106,12 @@ const filterPayload = JSON.stringify(toFilterableCharacters(characters));
     </button>
   </div>
 
+  <!-- Astro's parser rejects a colon-prefixed attribute given a brace
+       expression, so the spread emits the same Alpine binding the client
+       expects: :hidden="!matches(i)". -->
   <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
     {characters.map((char, i) => (
-      <div :hidden={"!matches(" + i + ")"}>
+      <div {...{ ':hidden': `!matches(${i})` }}>
         <XmlCard character={char} display="small" />
       </div>
     ))}
